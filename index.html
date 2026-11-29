@@ -3,205 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Évaluation - Science de gestion (ESC Sfax)</title>
+<title>Évaluation - ESC Sfax</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#e0e7ff,#f1f5f9);color:#1e293b;margin:0;padding:24px 16px;min-height:100vh}
-.container{max-width:780px;margin:auto;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden}
-.banner{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:26px 24px;text-align:center}
-.logo-card{background:#fff;display:inline-flex;align-items:center;gap:14px;padding:10px 20px;border-radius:12px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);text-align:left}
-.logo-text{display:flex;flex-direction:column}
-.logo-title{font-weight:700;font-size:13px;line-height:1.25;text-transform:uppercase;color:#475569}
-.logo-divider{height:1.5px;background:#94a3b8;margin:4px 0;width:100%}
-.logo-city{font-size:14px;font-weight:500;color:#64748b}
-.badge{display:block;width:fit-content;margin:0 auto 10px;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:600;text-transform:uppercase}
-.banner h1{margin:0 0 6px;font-size:23px}
-.banner p{margin:0;font-size:14px;opacity:.9}
-.content{padding:28px}
-.alert-box{background:#fff7ed;border-left:4px solid #ea580c;padding:14px 18px;border-radius:8px;font-size:14px;color:#9a3412;margin-bottom:22px;line-height:1.5}
-.grid-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:600px){.grid-inputs{grid-template-columns:1fr}}
-.form-group{margin-bottom:16px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#334155}
-input[type="text"]{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:15px}
-input[type="text"]:focus{outline:none;border-color:#1d4ed8}
-.btn{background:#1e3a8a;color:#fff;border:none;padding:14px 24px;font-size:16px;border-radius:10px;cursor:pointer;width:100%;font-weight:600}
-.btn:hover{background:#1d4ed8}
-.btn-submit{background:#16a34a;margin-top:10px}
-.btn-submit:hover{background:#15803d}
-#sticky-header{position:sticky;top:12px;background:#0f172a;color:#fff;padding:14px 20px;border-radius:12px;margin:16px 24px 0;display:none;flex-direction:column;gap:10px;z-index:100}
-#sticky-header.urgent{background:#dc2626}
-.status-row{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
-.timer-pill{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:8px;font-size:17px}
-.progress-track{width:100%;height:8px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
-.progress-fill{height:100%;width:0%;background:#f97316;border-radius:999px;transition:width .3s}
-.question-card{background:#f8fafc;border:1px solid #e2e8f0;padding:18px;border-radius:12px;margin-bottom:16px}
-.question-title{font-weight:600;font-size:15.5px;margin:0 0 12px;color:#0f172a}
-.option-label{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e2e8f0;padding:10px 14px;border-radius:8px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
-.option-label:hover{border-color:#93c5fd;background:#eff6ff}
-.hidden{display:none!important}
-#result-screen{text-align:center;padding:30px 10px}
-.score-circle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;width:150px;height:150px;border-radius:50%;background:#dcfce7;color:#16a34a;border:4px solid #86efac;margin:20px auto}
-.score-circle span:first-child{font-size:38px;font-weight:700}
-.score-circle span:last-child{font-size:14px;font-weight:600;color:#166534}
+body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
+.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
+.top{background:#1e3a8a;color:#fff;padding:24px;text-align:center}
+.logo{background:#fff;color:#475569;display:inline-block;padding:8px 18px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:10px}
+.body{padding:24px}
+input[type=text]{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#2563eb}
+#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 20px;display:none;justify-content:space-between;font-weight:bold;z-index:99}
+.q{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:8px;margin-bottom:14px}
+label{display:block;padding:6px 0;cursor:pointer}
+.hide{display:none}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="banner">
-    <div class="logo-card">
-      <svg width="46" height="56" viewBox="0 0 100 120" fill="none">
-        <path d="M55 5C32 32 10 62 12 88C13 102 25 112 42 110C30 104 24 94 25 81C27 60 44 35 55 5Z" fill="#ea580c"/>
-        <path d="M68 25C46 48 30 70 33 90C35 101 46 108 62 105C72 103 82 95 88 84C76 92 63 95 54 91C45 87 44 75 51 61C56 50 63 38 68 25Z" fill="#f97316"/>
-        <path d="M56 97C67 99 80 94 92 80C86 98 72 112 54 113C43 114 33 109 28 102C37 104 47 95 56 97Z" fill="#fb923c"/>
-      </svg>
-      <div class="logo-text">
-        <span class="logo-title">ÉCOLE SUPÉRIEURE<br>DE COMMERCE</span>
-        <div class="logo-divider"></div>
-        <span class="logo-city">Sfax</span>
-      </div>
-    </div>
-    <div class="badge">Science de gestion • Semestre 1</div>
-    <h1>Covid-19 en France : Les PME</h1>
-    <p>Enseignant : Moez Saidi</p>
+<div class="box">
+  <div class="top">
+    <div class="logo">ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</div>
+    <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
+    <div>Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
   </div>
-
-  <div id="sticky-header">
-    <div class="status-row">
-      <span>Progression : <strong id="progress-text">0 / 20</strong></span>
-      <span class="timer-pill">⏱️ <span id="time">20:00</span></span>
+  <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
+  <div class="body">
+    <div id="ecran1">
+      <p style="background:#fff7ed;padding:12px;border-left:4px solid #ea580c"><b>Consigne :</b> Durée <b>20 minutes</b> (20 questions). Envoi automatique à la fin du temps.</p>
+      <b>Nom :</b><input type="text" id="nom">
+      <b>Prénom :</b><input type="text" id="prenom">
+      <b>Groupe :</b><input type="text" id="groupe">
+      <button type="button" onclick="lancer()">Commencer le test (20 min)</button>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
-  </div>
-
-  <div class="content">
-    <div id="login-screen">
-      <div class="alert-box"><strong>Consignes de l'épreuve :</strong> Vous disposez de <strong>20 minutes</strong> pour répondre aux 20 questions. La copie sera envoyée automatiquement à la fin du temps imparti.</div>
-      <div class="grid-inputs">
-        <div class="form-group"><label for="nom">Nom</label><input type="text" id="nom"></div>
-        <div class="form-group"><label for="prenom">Prénom</label><input type="text" id="prenom"></div>
-      </div>
-      <div class="form-group"><label for="groupe">Groupe</label><input type="text" id="groupe"></div>
-      <button type="button" id="start-btn" class="btn">Commencer le test (20 min) →</button>
+    <div id="ecran2" class="hide">
+      <div id="liste"></div>
+      <button type="button" style="background:#16a34a" onclick="envoyer()">Terminer et envoyer mes réponses</button>
     </div>
-
-    <div id="quiz-screen" class="hidden">
-      <div id="questions-container"></div>
-      <button type="button" id="submit-btn" class="btn btn-submit">✓ Terminer et envoyer mes réponses</button>
-    </div>
-
-    <div id="result-screen" class="hidden">
-      <h2 style="margin-top:0;color:#0f172a">Épreuve terminée !</h2>
-      <p id="status-msg" style="color:#64748b">Enregistrement de votre note en cours...</p>
-      <div class="score-circle"><span id="final-score">-</span><span>Note sur 20</span></div>
-      <p style="font-size:14px;color:#64748b">Vos réponses ont été enregistrées. Vous pouvez fermer cette page.</p>
+    <div id="ecran3" class="hide" style="text-align:center;padding:30px">
+      <h2>Test terminé !</h2>
+      <h1 id="note" style="color:#16a34a;font-size:42px"></h1>
+      <p id="msg">Enregistrement en cours...</p>
     </div>
   </div>
 </div>
-
 <script>
-const SCRIPT_URL = `(https://google.com)`;
-
-const questions = [
-  {q:`1. Quel est le statut juridique et le cœur de métier de l'entreprise dirigée par Mickaël Brugeas ?`,opts:[`Une société anonyme spécialisée dans le transport aérien.`,`Une société coopérative spécialisée dans les colonies de vacances.`,`Une auto-entreprise spécialisée dans la restauration rapide.`,`Une association sportive spécialisée dans l'équipement industriel.`],ans:1},
-  {q:`2. Quel constat chiffré illustre l'impact de l'arrêt de l'activité sur la société de Mickaël Brugeas ?`,opts:[`Une baisse de 15 % du chiffre d'affaires sur un an.`,`Une baisse de 50 % du chiffre d'affaires en six mois.`,`Une chute de 85 % du chiffre d'affaires sur un an.`,`Une hausse de 20 % des coûts de production.`],ans:2},
-  {q:`3. Comment se répartissent les effectifs de la structure dirigée par Mickaël Brugeas ?`,opts:[`Cinq collaborateurs fixes et huit cents occasionnels.`,`Huit collaborateurs fixes et cinq cents occasionnels.`,`Cinquante collaborateurs fixes et huit occasionnels.`,`Huit collaborateurs fixes et cinquante occasionnels.`],ans:1},
-  {q:`4. Quel effort financier a été consenti collectivement au sein de l'entreprise sur l'année 2020 ?`,opts:[`Le gel des primes de fin d'année uniquement.`,`Une diminution de 15 % des salaires pour tous.`,`Une suppression totale des salaires pendant six mois.`,`Une augmentation du temps de travail sans rémunération.`],ans:1},
-  {q:`5. Quels dispositifs publics permettent à l'entreprise de survivre face à l'effondrement de son activité ?`,opts:[`Exonération totale d'impôts, subventions européennes et crédit-bail.`,`Chômage partiel, fonds de solidarité et prêts garantis par l'État.`,`Prime à l'embauche, chèques-vacances et exonération de TVA.`,`Plan de relance industriel, microcrédit et aides à l'exportation.`],ans:1},
-  {q:`6. Quel réseau professionnel apporte un soutien moral et d'échange à Mickaël Brugeas ?`,opts:[`Le syndicat national de l'hôtellerie et du tourisme.`,`La Chambre de commerce et d'industrie de Paris.`,`Le Centre des jeunes dirigeants et ses adhérents.`,`La Banque publique d'investissement (Bpifrance).`],ans:2},
-  {q:`7. Quelle disparité apparaît entre les dirigeants de PME réunis lors de la rencontre ?`,opts:[`Tous les secteurs connaissent exactement la même baisse de revenus.`,`Seules les entreprises industrielles sont en difficulté financière.`,`Certains s'en sortent bien tandis que d'autres subissent des difficultés.`,`Aucune entreprise présente n'a eu recours aux aides publiques.`],ans:2},
-  {q:`8. Quelle dimension pèse lourdement lorsque le dirigeant envisage la question du licenciement ?`,opts:[`Le coût administratif des procédures judiciaires.`,`L'impact psychologique sur les équipes et la structure.`,`L'opposition systématique des actionnaires majoritaires.`,`La perte immédiate des subventions municipales.`],ans:1},
-  {q:`9. Quel est le principal manque exprimé par les dirigeants malgré les aides gouvernementales ?`,opts:[`Le manque de locaux disponibles pour stocker les marchandises.`,`Le manque de visibilité sur l'avenir et l'activité.`,`Le manque de personnel qualifié dans le secteur numérique.`,`Le manque d'accès aux réseaux bancaires internationaux.`],ans:1},
-  {q:`10. Quelle contradiction pratique est soulignée à propos des aides à l'investissement ?`,opts:[`Les taux d'intérêt bancaires sont trop élevés pour emprunter.`,`Les démarches administratives prennent plus de deux ans.`,`Investir exige de mobiliser des fonds sans charge de travail assurée.`,`Les aides à l'investissement sont réservées aux grandes entreprises.`],ans:2},
-  {q:`11. Que signifie l'expression « la vie sous perfusion n'a qu'un temps » dans le contexte du reportage ?`,opts:[`Les entreprises médicales sont les seules à rester rentables.`,`Les soutiens publics sont temporaires et ne remplacent pas l'activité.`,`Les prêts bancaires doivent être remboursés en moins de trois mois.`,`Les salariés refusent désormais de travailler en télétravail.`],ans:1},
-  {q:`12. Quelle perspective temporelle inquiétante est évoquée dans la conclusion du reportage ?`,opts:[`La fermeture définitive de toutes les PME touristiques dès mars.`,`L'année 2021 pourrait s'avérer encore plus difficile que 2020.`,`La suppression immédiate du chômage partiel dès le mois suivant.`,`Une hausse brutale des impôts sur les sociétés dès le trimestre prochain.`],ans:1},
-  {q:`13. À quel moment de l'année le dirigeant compare-t-il l'ambiance habituelle de son entreprise ?`,opts:[`Au début des grandes vacances d'été, période de forte affluence.`,`À la rentrée scolaire de septembre, période de bilans.`,`À une semaine des vacances de février, période d'effervescence.`,`Pendant les fêtes de fin d'année, période de clôture comptable.`],ans:2},
-  {q:`14. Quel outil de communication interne est montré dès les premières secondes du reportage ?`,opts:[`Un journal interne imprimé distribué aux collaborateurs.`,`Une réunion à distance pour maintenir la mobilisation de l'équipe.`,`Un affichage mural dans les locaux du siège social.`,`Une lettre officielle envoyée par courrier recommandé.`],ans:1},
-  {q:`15. Quelle notion de gestion illustre le fait de maintenir l'entreprise malgré une chute de 85 % du chiffre d'affaires ?`,opts:[`La délocalisation de la production.`,`La résilience organisationnelle face à un choc exogène.`,`La fusion-acquisition stratégique.`,`L'optimisation fiscale internationale.`],ans:1},
-  {q:`16. Quel risque de gestion apparaît lorsqu'une entreprise s'appuie durablement sur des aides publiques ?`,opts:[`Une perte automatique de son statut de société coopérative.`,`Une fragilité structurelle lorsque les dispositifs prennent fin.`,`Une interdiction de recruter pendant cinq ans.`,`Une obligation de vendre ses actifs immobiliers.`],ans:1},
-  {q:`17. Pourquoi la décision de réembaucher est-elle délicate pour les dirigeants interrogés ?`,opts:[`Les candidats demandent des salaires trop élevés.`,`La visibilité sur la reprise de la demande reste insuffisante.`,`Le Code du travail interdit toute nouvelle embauche en période de crise.`,`Les organismes de formation sont fermés.`],ans:1},
-  {q:`18. Quel est le rôle des échanges entre pairs au sein du groupe de dirigeants présenté ?`,opts:[`Négocier des tarifs préférentiels auprès des fournisseurs.`,`Partager des réalités vécues et rompre l'isolement du dirigeant.`,`Rédiger des propositions de loi pour le ministère de l'Économie.`,`Fusionner leurs entreprises respectives pour réduire les coûts.`],ans:1},
-  {q:`19. Quelle donnée permet de mesurer l'ampleur du ralentissement dans le secteur des colonies de vacances ?`,opts:[`La vente de la moitié des centres d'hébergement.`,`L'arrêt total de l'activité depuis le 1er novembre.`,`L'annulation de 20 % des séjours prévus en France.`,`La reconversion de l'entreprise vers le tourisme d'affaires.`],ans:1},
-  {q:`20. Quelle leçon globale de gestion économique se dégage de l'ensemble du reportage ?`,opts:[`Les PME n'ont pas besoin de soutien public pour traverser une crise.`,`Les aides amortissent le choc mais ne suffisent pas sans reprise d'activité.`,`L'investissement matériel garantit immédiatement le retour des clients.`,`Le télétravail permet de compenser intégralement la perte de chiffre d'affaires.`],ans:1}
+var URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzF60yn410NVSJIkvwMdKL6O4P42EHxL3-FAn-1z99qw8fCt3W-3oSTvq_TfszVcFcm/exec";
+var Q = [
+["1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],1],
+["2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],2],
+["3. Répartition des effectifs de la structure de Mickaël Brugeas ?",["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],1],
+["4. Effort financier consenti collectivement en 2020 ?",["Gel des primes uniquement","Diminution de 15 % des salaires pour tous","Suppression totale des salaires (6 mois)","Heures supplémentaires non payées"],1],
+["5. Dispositifs publics permettant à l'entreprise de survivre ?",["Exonération d'impôts et crédit-bail","Chômage partiel, fonds de solidarité et PGE","Prime à l'embauche et chèques-vacances","Microcrédit et aides à l'exportation"],1],
+["6. Réseau professionnel apportant un soutien moral à Mickaël Brugeas ?",["Syndicat de l'hôtellerie","CCI de Paris","Centre des jeunes dirigeants (CJD)","Bpifrance"],2],
+["7. Disparité observée entre les dirigeants de PME réunis ?",["Même baisse de revenus pour tous","Seule l'industrie est en difficulté","Certains s'en sortent bien, d'autres souffrent","Aucun recours aux aides publiques"],2],
+["8. Dimension qui pèse lourdement face à la question du licenciement ?",["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],1],
+["9. Principal manque exprimé malgré les aides gouvernementales ?",["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],1],
+["10. Contradiction pratique concernant les aides à l'investissement ?",["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],2],
+["11. Sens de « la vie sous perfusion n'a qu'un temps » ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
+["12. Perspective temporelle inquiétante en conclusion du reportage ?",["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],1],
+["13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],2],
+["14. Outil de communication interne montré au début du reportage ?",["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],1],
+["15. Notion de gestion illustrée par le maintien malgré -85 % de CA ?",["Délocalisation","Résilience organisationnelle face à un choc","Fusion-acquisition","Optimisation fiscale"],1],
+["16. Risque de gestion d'un appui durable sur les aides publiques ?",["Perte du statut coopératif","Fragilité structurelle à la fin des dispositifs","Interdiction de recruter pendant 5 ans","Vente obligatoire des actifs"],1],
+["17. Pourquoi réembaucher est-il délicat pour les dirigeants ?",["Salaires demandés trop élevés","Visibilité insuffisante sur la reprise","Interdiction légale d'embaucher","Fermeture des formations"],1],
+["18. Rôle des échanges entre pairs dans le groupe de dirigeants ?",["Négocier les tarifs fournisseurs","Partager les réalités et rompre l'isolement","Rédiger des lois","Fusionner les entreprises"],1],
+["19. Donnée mesurant le ralentissement dans les colonies de vacances ?",["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],1],
+["20. Leçon globale de gestion économique du reportage ?",["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],1]
 ];
-
-let tempsRestant = 1200, timerInterval = null, testSoumis = false;
-
-document.getElementById("start-btn").addEventListener("click", function() {
-  const nom = document.getElementById("nom").value.trim();
-  const prenom = document.getElementById("prenom").value.trim();
-  const groupe = document.getElementById("groupe").value.trim();
-  if (!nom || !prenom || !groupe) { alert("Veuillez remplir votre Nom, Prénom et Groupe."); return; }
-  document.getElementById("login-screen").classList.add("hidden");
-  document.getElementById("sticky-header").style.display = "flex";
-  document.getElementById("quiz-screen").classList.remove("hidden");
-  const container = document.getElementById("questions-container");
-  container.innerHTML = "";
-  questions.forEach((item, i) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    const title = document.createElement("p");
-    title.className = "question-title";
-    title.textContent = item.q;
-    card.appendChild(title);
-    item.opts.forEach((opt, j) => {
-      const label = document.createElement("label");
-      label.className = "option-label";
-      const radio = document.createElement("input");
-      radio.type = "radio"; radio.name = "q" + i; radio.value = j;
-      radio.addEventListener("change", majProg);
-      const span = document.createElement("span");
-      span.textContent = opt;
-      label.appendChild(radio); label.appendChild(span);
-      card.appendChild(label);
-    });
-    container.appendChild(card);
-  });
-  timerInterval = setInterval(() => {
-    tempsRestant--;
-    const m = Math.floor(tempsRestant / 60), s = tempsRestant % 60;
-    document.getElementById("time").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-    if (tempsRestant <= 180) document.getElementById("sticky-header").classList.add("urgent");
-    if (tempsRestant <= 0) { clearInterval(timerInterval); alert("Temps écoulé !"); soumettreTest(); }
-  }, 1000);
-});
-
-function majProg() {
-  let r = 0;
-  questions.forEach((_, i) => { if (document.querySelector('input[name="q' + i + '"]:checked')) r++; });
-  document.getElementById("progress-text").textContent = r + " / 20";
-  document.getElementById("progress-bar").style.width = (r * 5) + "%";
+var t=1200,iv,fini=false;
+function lancer(){
+  if(!document.getElementById("nom").value.trim()||!document.getElementById("prenom").value.trim()||!document.getElementById("groupe").value.trim()){alert("Remplissez Nom, Prénom et Groupe.");return;}
+  document.getElementById("ecran1").className="hide";
+  document.getElementById("bar").style.display="flex";
+  document.getElementById("ecran2").className="";
+  var h="";
+  for(var i=0;i<Q.length;i++){
+    h+='<div class="q"><b>'+Q[i][0]+'</b>';
+    for(var j=0;j<4;j++) h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+Q[i][1][j]+'</label>';
+    h+='</div>';
+  }
+  document.getElementById("liste").innerHTML=h;
+  iv=setInterval(function(){
+    t--;
+    var m=Math.floor(t/60),s=t%60;
+    document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    if(t<=0){clearInterval(iv);envoyer();}
+  },1000);
 }
-
-function soumettreTest() {
-  if (testSoumis) return;
-  testSoumis = true;
-  clearInterval(timerInterval);
-  let score = 0;
-  questions.forEach((item, i) => {
-    const sel = document.querySelector('input[name="q' + i + '"]:checked');
-    if (sel && parseInt(sel.value) === item.ans) score++;
-  });
-  document.getElementById("quiz-screen").classList.add("hidden");
-  document.getElementById("sticky-header").style.display = "none";
-  document.getElementById("result-screen").classList.remove("hidden");
-  document.getElementById("final-score").textContent = score;
-  fetch(SCRIPT_URL, {
-    method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      nom: document.getElementById("nom").value.trim(),
-      prenom: document.getElementById("prenom").value.trim(),
-      groupe: document.getElementById("groupe").value.trim(),
-      score: score
-    })
-  }).then(() => {
-    document.getElementById("status-msg").textContent = "Votre note a bien été transmise à l'enseignant.";
-  }).catch(() => {
-    document.getElementById("status-msg").textContent = "Erreur de connexion. Faites une capture d'écran de votre note.";
-  });
+function maj(){
+  var c=0;
+  for(var i=0;i<Q.length;i++) if(document.querySelector('input[name="r'+i+'"]:checked')) c++;
+  document.getElementById("prog").innerText=c+"/20";
 }
-
-document.getElementById("submit-btn").addEventListener("click", soumettreTest);
+function envoyer(){
+  if(fini)return; fini=true; clearInterval(iv);
+  var sc=0;
+  for(var i=0;i<Q.length;i++){
+    var s=document.querySelector('input[name="r'+i+'"]:checked');
+    if(s && parseInt(s.value)===Q[i][2]) sc++;
+  }
+  document.getElementById("ecran2").className="hide";
+  document.getElementById("bar").style.display="none";
+  document.getElementById("ecran3").className="";
+  document.getElementById("note").innerText=sc+" / 20";
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
+    nom:document.getElementById("nom").value.trim(),
+    prenom:document.getElementById("prenom").value.trim(),
+    groupe:document.getElementById("groupe").value.trim(),
+    score:sc
+  })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
+}
 </script>
 </body>
 </html>

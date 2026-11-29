@@ -82,12 +82,12 @@ input[type="text"]:focus{outline:none;border-color:#1d4ed8}
         <div class="form-group"><label for="prenom">Prénom</label><input type="text" id="prenom"></div>
       </div>
       <div class="form-group"><label for="groupe">Groupe</label><input type="text" id="groupe"></div>
-      <button type="button" class="btn" onclick="demarrerTest()">Commencer le test (20 min) →</button>
+      <button type="button" id="start-btn" class="btn">Commencer le test (20 min) →</button>
     </div>
 
     <div id="quiz-screen" class="hidden">
       <div id="questions-container"></div>
-      <button type="button" class="btn btn-submit" onclick="soumettreTest()">✓ Terminer et envoyer mes réponses</button>
+      <button type="button" id="submit-btn" class="btn btn-submit">✓ Terminer et envoyer mes réponses</button>
     </div>
 
     <div id="result-screen" class="hidden">
@@ -100,14 +100,108 @@ input[type="text"]:focus{outline:none;border-color:#1d4ed8}
 </div>
 
 <script>
-const SCRIPT_URL = "COLLEZ_VOTRE_URL_ICI";
+const SCRIPT_URL = `(https://google.com)`;
+
 const questions = [
-  {q:"1. Quel est le statut juridique et le cœur de métier de l'entreprise dirigée par Mickaël Brugeas ?",opts:["Une société anonyme spécialisée dans le transport aérien.","Une société coopérative spécialisée dans les colonies de vacances.","Une auto-entreprise spécialisée dans la restauration rapide.","Une association sportive spécialisée dans l'équipement industriel."],ans:1},
-  {q:"2. Quel constat chiffré illustre l'impact de l'arrêt de l'activité sur la société de Mickaël Brugeas ?",opts:["Une baisse de 15 % du chiffre d'affaires sur un an.","Une baisse de 50 % du chiffre d'affaires en six mois.","Une chute de 85 % du chiffre d'affaires sur un an.","Une hausse de 20 % des coûts de production."],ans:2},
-  {q:"3. Comment se répartissent les effectifs de la structure dirigée par Mickaël Brugeas ?",opts:["Cinq collaborateurs fixes et huit cents occasionnels.","Huit collaborateurs fixes et cinq cents occasionnels.","Cinquante collaborateurs fixes et huit occasionnels.","Huit collaborateurs fixes et cinquante occasionnels."],ans:1},
-  {q:"4. Quel effort financier a été consenti collectivement au sein de l'entreprise sur l'année 2020 ?",opts:["Le gel des primes de fin d'année uniquement.","Une diminution de 15 % des salaires pour tous.","Une suppression totale des salaires pendant six mois.","Une augmentation du temps de travail sans rémunération."],ans:1},
-  {q:"5. Quels dispositifs publics permettent à l'entreprise de survivre face à l'effondrement de son activité ?",opts:["Exonération totale d'impôts, subventions européennes et crédit-bail.","Chômage partiel, fonds de solidarité et prêts garantis par l'État.","Prime à l'embauche, chèques-vacances et exonération de TVA.","Plan de relance industriel, microcrédit et aides à l'exportation."],ans:1},
-  {q:"6. Quel réseau professionnel apporte un soutien moral et d'échange à Mickaël Brugeas ?",opts:["Le syndicat national de l'hôtellerie et du tourisme.","La Chambre de commerce et d'industrie de Paris.","Le Centre des jeunes dirigeants et ses adhérents.","La Banque publique d'investissement (Bpifrance)."],ans:2},
-  {q:"7. Quelle disparité apparaît entre les dirigeants de PME réunis lors de la rencontre ?",opts:["Tous les secteurs connaissent exactement la même baisse de revenus.","Seules les entreprises industrielles sont en difficulté financière.","Certains s'en sortent bien tandis que d'autres subissent des difficultés.","Aucune entreprise présente n'a eu recours aux aides publiques."],ans:2},
-  {q:"8. Quelle dimension pèse lourdement lorsque le dirigeant envisage la question du licenciement ?",opts:["Le coût administratif des procédures judiciaires.","L'impact psychologique sur les équipes et la structure.","L'opposition systématique des actionnaires majoritaires.","La perte immédiate des subventions municipales."],ans:1},
-  {q:"9. Quel est le principal manque exprimé par les dirigeants malgré les aides gouvernementales ?",opts:["Le manque de locaux disponibles pour stocker les marchandises.","Le manque de visibilité sur l'avenir et l'activité.","Le manque de personnel qualifié dans le secteur numérique.","Le manque d'accès aux réseaux bancaires internationaux."],ans:1},
+  {q:`1. Quel est le statut juridique et le cœur de métier de l'entreprise dirigée par Mickaël Brugeas ?`,opts:[`Une société anonyme spécialisée dans le transport aérien.`,`Une société coopérative spécialisée dans les colonies de vacances.`,`Une auto-entreprise spécialisée dans la restauration rapide.`,`Une association sportive spécialisée dans l'équipement industriel.`],ans:1},
+  {q:`2. Quel constat chiffré illustre l'impact de l'arrêt de l'activité sur la société de Mickaël Brugeas ?`,opts:[`Une baisse de 15 % du chiffre d'affaires sur un an.`,`Une baisse de 50 % du chiffre d'affaires en six mois.`,`Une chute de 85 % du chiffre d'affaires sur un an.`,`Une hausse de 20 % des coûts de production.`],ans:2},
+  {q:`3. Comment se répartissent les effectifs de la structure dirigée par Mickaël Brugeas ?`,opts:[`Cinq collaborateurs fixes et huit cents occasionnels.`,`Huit collaborateurs fixes et cinq cents occasionnels.`,`Cinquante collaborateurs fixes et huit occasionnels.`,`Huit collaborateurs fixes et cinquante occasionnels.`],ans:1},
+  {q:`4. Quel effort financier a été consenti collectivement au sein de l'entreprise sur l'année 2020 ?`,opts:[`Le gel des primes de fin d'année uniquement.`,`Une diminution de 15 % des salaires pour tous.`,`Une suppression totale des salaires pendant six mois.`,`Une augmentation du temps de travail sans rémunération.`],ans:1},
+  {q:`5. Quels dispositifs publics permettent à l'entreprise de survivre face à l'effondrement de son activité ?`,opts:[`Exonération totale d'impôts, subventions européennes et crédit-bail.`,`Chômage partiel, fonds de solidarité et prêts garantis par l'État.`,`Prime à l'embauche, chèques-vacances et exonération de TVA.`,`Plan de relance industriel, microcrédit et aides à l'exportation.`],ans:1},
+  {q:`6. Quel réseau professionnel apporte un soutien moral et d'échange à Mickaël Brugeas ?`,opts:[`Le syndicat national de l'hôtellerie et du tourisme.`,`La Chambre de commerce et d'industrie de Paris.`,`Le Centre des jeunes dirigeants et ses adhérents.`,`La Banque publique d'investissement (Bpifrance).`],ans:2},
+  {q:`7. Quelle disparité apparaît entre les dirigeants de PME réunis lors de la rencontre ?`,opts:[`Tous les secteurs connaissent exactement la même baisse de revenus.`,`Seules les entreprises industrielles sont en difficulté financière.`,`Certains s'en sortent bien tandis que d'autres subissent des difficultés.`,`Aucune entreprise présente n'a eu recours aux aides publiques.`],ans:2},
+  {q:`8. Quelle dimension pèse lourdement lorsque le dirigeant envisage la question du licenciement ?`,opts:[`Le coût administratif des procédures judiciaires.`,`L'impact psychologique sur les équipes et la structure.`,`L'opposition systématique des actionnaires majoritaires.`,`La perte immédiate des subventions municipales.`],ans:1},
+  {q:`9. Quel est le principal manque exprimé par les dirigeants malgré les aides gouvernementales ?`,opts:[`Le manque de locaux disponibles pour stocker les marchandises.`,`Le manque de visibilité sur l'avenir et l'activité.`,`Le manque de personnel qualifié dans le secteur numérique.`,`Le manque d'accès aux réseaux bancaires internationaux.`],ans:1},
+  {q:`10. Quelle contradiction pratique est soulignée à propos des aides à l'investissement ?`,opts:[`Les taux d'intérêt bancaires sont trop élevés pour emprunter.`,`Les démarches administratives prennent plus de deux ans.`,`Investir exige de mobiliser des fonds sans charge de travail assurée.`,`Les aides à l'investissement sont réservées aux grandes entreprises.`],ans:2},
+  {q:`11. Que signifie l'expression « la vie sous perfusion n'a qu'un temps » dans le contexte du reportage ?`,opts:[`Les entreprises médicales sont les seules à rester rentables.`,`Les soutiens publics sont temporaires et ne remplacent pas l'activité.`,`Les prêts bancaires doivent être remboursés en moins de trois mois.`,`Les salariés refusent désormais de travailler en télétravail.`],ans:1},
+  {q:`12. Quelle perspective temporelle inquiétante est évoquée dans la conclusion du reportage ?`,opts:[`La fermeture définitive de toutes les PME touristiques dès mars.`,`L'année 2021 pourrait s'avérer encore plus difficile que 2020.`,`La suppression immédiate du chômage partiel dès le mois suivant.`,`Une hausse brutale des impôts sur les sociétés dès le trimestre prochain.`],ans:1},
+  {q:`13. À quel moment de l'année le dirigeant compare-t-il l'ambiance habituelle de son entreprise ?`,opts:[`Au début des grandes vacances d'été, période de forte affluence.`,`À la rentrée scolaire de septembre, période de bilans.`,`À une semaine des vacances de février, période d'effervescence.`,`Pendant les fêtes de fin d'année, période de clôture comptable.`],ans:2},
+  {q:`14. Quel outil de communication interne est montré dès les premières secondes du reportage ?`,opts:[`Un journal interne imprimé distribué aux collaborateurs.`,`Une réunion à distance pour maintenir la mobilisation de l'équipe.`,`Un affichage mural dans les locaux du siège social.`,`Une lettre officielle envoyée par courrier recommandé.`],ans:1},
+  {q:`15. Quelle notion de gestion illustre le fait de maintenir l'entreprise malgré une chute de 85 % du chiffre d'affaires ?`,opts:[`La délocalisation de la production.`,`La résilience organisationnelle face à un choc exogène.`,`La fusion-acquisition stratégique.`,`L'optimisation fiscale internationale.`],ans:1},
+  {q:`16. Quel risque de gestion apparaît lorsqu'une entreprise s'appuie durablement sur des aides publiques ?`,opts:[`Une perte automatique de son statut de société coopérative.`,`Une fragilité structurelle lorsque les dispositifs prennent fin.`,`Une interdiction de recruter pendant cinq ans.`,`Une obligation de vendre ses actifs immobiliers.`],ans:1},
+  {q:`17. Pourquoi la décision de réembaucher est-elle délicate pour les dirigeants interrogés ?`,opts:[`Les candidats demandent des salaires trop élevés.`,`La visibilité sur la reprise de la demande reste insuffisante.`,`Le Code du travail interdit toute nouvelle embauche en période de crise.`,`Les organismes de formation sont fermés.`],ans:1},
+  {q:`18. Quel est le rôle des échanges entre pairs au sein du groupe de dirigeants présenté ?`,opts:[`Négocier des tarifs préférentiels auprès des fournisseurs.`,`Partager des réalités vécues et rompre l'isolement du dirigeant.`,`Rédiger des propositions de loi pour le ministère de l'Économie.`,`Fusionner leurs entreprises respectives pour réduire les coûts.`],ans:1},
+  {q:`19. Quelle donnée permet de mesurer l'ampleur du ralentissement dans le secteur des colonies de vacances ?`,opts:[`La vente de la moitié des centres d'hébergement.`,`L'arrêt total de l'activité depuis le 1er novembre.`,`L'annulation de 20 % des séjours prévus en France.`,`La reconversion de l'entreprise vers le tourisme d'affaires.`],ans:1},
+  {q:`20. Quelle leçon globale de gestion économique se dégage de l'ensemble du reportage ?`,opts:[`Les PME n'ont pas besoin de soutien public pour traverser une crise.`,`Les aides amortissent le choc mais ne suffisent pas sans reprise d'activité.`,`L'investissement matériel garantit immédiatement le retour des clients.`,`Le télétravail permet de compenser intégralement la perte de chiffre d'affaires.`],ans:1}
+];
+
+let tempsRestant = 1200, timerInterval = null, testSoumis = false;
+
+document.getElementById("start-btn").addEventListener("click", function() {
+  const nom = document.getElementById("nom").value.trim();
+  const prenom = document.getElementById("prenom").value.trim();
+  const groupe = document.getElementById("groupe").value.trim();
+  if (!nom || !prenom || !groupe) { alert("Veuillez remplir votre Nom, Prénom et Groupe."); return; }
+  document.getElementById("login-screen").classList.add("hidden");
+  document.getElementById("sticky-header").style.display = "flex";
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+  questions.forEach((item, i) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    const title = document.createElement("p");
+    title.className = "question-title";
+    title.textContent = item.q;
+    card.appendChild(title);
+    item.opts.forEach((opt, j) => {
+      const label = document.createElement("label");
+      label.className = "option-label";
+      const radio = document.createElement("input");
+      radio.type = "radio"; radio.name = "q" + i; radio.value = j;
+      radio.addEventListener("change", majProg);
+      const span = document.createElement("span");
+      span.textContent = opt;
+      label.appendChild(radio); label.appendChild(span);
+      card.appendChild(label);
+    });
+    container.appendChild(card);
+  });
+  timerInterval = setInterval(() => {
+    tempsRestant--;
+    const m = Math.floor(tempsRestant / 60), s = tempsRestant % 60;
+    document.getElementById("time").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    if (tempsRestant <= 180) document.getElementById("sticky-header").classList.add("urgent");
+    if (tempsRestant <= 0) { clearInterval(timerInterval); alert("Temps écoulé !"); soumettreTest(); }
+  }, 1000);
+});
+
+function majProg() {
+  let r = 0;
+  questions.forEach((_, i) => { if (document.querySelector('input[name="q' + i + '"]:checked')) r++; });
+  document.getElementById("progress-text").textContent = r + " / 20";
+  document.getElementById("progress-bar").style.width = (r * 5) + "%";
+}
+
+function soumettreTest() {
+  if (testSoumis) return;
+  testSoumis = true;
+  clearInterval(timerInterval);
+  let score = 0;
+  questions.forEach((item, i) => {
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    if (sel && parseInt(sel.value) === item.ans) score++;
+  });
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("sticky-header").style.display = "none";
+  document.getElementById("result-screen").classList.remove("hidden");
+  document.getElementById("final-score").textContent = score;
+  fetch(SCRIPT_URL, {
+    method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nom: document.getElementById("nom").value.trim(),
+      prenom: document.getElementById("prenom").value.trim(),
+      groupe: document.getElementById("groupe").value.trim(),
+      score: score
+    })
+  }).then(() => {
+    document.getElementById("status-msg").textContent = "Votre note a bien été transmise à l'enseignant.";
+  }).catch(() => {
+    document.getElementById("status-msg").textContent = "Erreur de connexion. Faites une capture d'écran de votre note.";
+  });
+}
+
+document.getElementById("submit-btn").addEventListener("click", soumettreTest);
+</script>
+</body>
+</html>

@@ -84,14 +84,7 @@ function lancer(){
   var h="";
   for(var i=0;i<Q.length;i++){
     h+='<div class="q"><b>'+Q[i].q+'</b>';
-    for(var j=0;j<4;j++) h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> <b>'+L[j]+'</b>'+Q[i].o[j]+'</label>';
-    h+='</div>';
-  }
-  document.getElementById("liste").innerHTML=h;
-  iv=setInterval(function(){t--;var m=Math.floor(t/60),s=t%60;document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(t<=0){clearInterval(iv);envoyer();}},1000);
-}
-function maj(){var c=0;for(var i=0;i<Q.length;i++)if(document.querySelector('input[name="r'+i+'"]:checked'))c++;document.getElementById("prog").innerText=c+"/20";}
-function envoyer(){
+   function envoyer(){
   if(fini)return;fini=true;clearInterval(iv);var sc=0;
   for(var i=0;i<Q.length;i++){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value)===Q[i].a)sc++;}
   document.getElementById("ecran2").className="hide";document.getElementById("bar").style.display="none";document.getElementById("ecran3").className="";
@@ -102,3 +95,4 @@ function envoyer(){
 </script>
 </body>
 </html>
+

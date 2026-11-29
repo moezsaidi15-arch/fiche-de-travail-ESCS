@@ -5,48 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Évaluation - ESC Sfax</title>
 <style>
-body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
-.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
-.top{background:#1e3a8a;color:#fff;padding:24px;text-align:center}
-.logo-box{background:#fff;display:inline-flex;align-items:center;gap:14px;padding:12px 22px;border-radius:10px;margin-bottom:14px;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.15)}
-.logo-txt{color:#57534e;font-family:'Segoe UI',Arial,sans-serif}
-.logo-title{font-weight:700;font-size:13.5px;line-height:1.25;letter-spacing:.3px;text-transform:uppercase;display:block}
-.logo-line{height:1.5px;background:#78716c;margin:4px 0;width:100%}
-.logo-city{font-size:14px;font-weight:400;color:#57534e;display:block}
-.body{padding:24px}
-input[type=text]{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:16px}
+.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.1);overflow:hidden}
+.top{background:#1e3a8a;color:#fff;padding:20px;text-align:center}
+.lg{background:#fff;color:#57534e;display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:10px;margin-bottom:10px;text-align:left}
+.body{padding:22px}
+input[type=text]{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:#2563eb}
-#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 20px;display:none;justify-content:space-between;font-weight:bold;z-index:99}
-.q{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:8px;margin-bottom:14px}
-label{display:block;padding:6px 0;cursor:pointer}
+#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 18px;display:none;justify-content:space-between;font-weight:bold;z-index:99}
+.q{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:8px;margin-bottom:12px}
+label{display:block;padding:5px 0;cursor:pointer}
 .hide{display:none}
 </style>
 </head>
 <body>
 <div class="box">
   <div class="top">
-    <div class="logo-box">
-      <svg width="46" height="62" viewBox="0 0 100 135" fill="none">
-        <path d="M66 4C40 36 12 72 15 104C17 122 33 132 54 129C38 122 30 109 32 93C35 68 54 38 66 4Z" fill="#f97316"/>
-        <path d="M76 34C52 60 35 84 38 106C40 119 53 127 72 123C84 120 94 111 98 99C86 108 72 111 61 107C50 102 49 88 57 72C63 59 71 46 76 34Z" fill="#fb923c"/>
-        <path d="M62 114C75 117 89 111 98 96C92 117 77 132 56 133C43 134 31 128 26 120C36 123 50 112 62 114Z" fill="#f59e0b"/>
-      </svg>
-      <div class="logo-txt">
-        <span class="logo-title">ÉCOLE SUPÉRIEURE<br>DE COMMERCE</span>
-        <div class="logo-line"></div>
-        <span class="logo-city">Sfax</span>
-      </div>
+    <div class="lg">
+      <svg width="40" height="54" viewBox="0 0 100 135"><path d="M66 4C40 36 12 72 15 104C17 122 33 132 54 129C38 122 30 109 32 93C35 68 54 38 66 4Z" fill="#f97316"/><path d="M76 34C52 60 35 84 38 106C40 119 53 127 72 123C84 120 94 111 98 99C86 108 72 111 61 107C50 102 49 88 57 72C63 59 71 46 76 34Z" fill="#fb923c"/><path d="M62 114C75 117 89 111 98 96C92 117 77 132 56 133C43 134 31 128 26 120C36 123 50 112 62 114Z" fill="#f59e0b"/></svg>
+      <div><b style="font-size:13px;line-height:1.2;display:block">ÉCOLE SUPÉRIEURE<br>DE COMMERCE</b><hr style="margin:4px 0;border:0;border-top:1px solid #78716c"><span style="font-size:13px">Sfax</span></div>
     </div>
-    <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
-    <div>Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
+    <h2 style="margin:4px 0">Covid-19 en France : Les PME</h2>
+    <div style="font-size:14px">Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
   </div>
   <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
   <div class="body">
     <div id="ecran1">
-      <div style="background:#fff7ed;padding:14px 16px;border-left:4px solid #f97316;margin-bottom:18px;line-height:1.55;color:#7c2d12">
-        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse (A, B, C ou D) pour chacune des 20 questions suivantes (1 point par question).<br>
-        <span style="font-size:13.5px"><b>Durée :</b> 20 minutes (envoi automatique à la fin du temps imparti).</span>
+      <div style="background:#fff7ed;padding:12px 15px;border-left:4px solid #f97316;margin-bottom:16px;line-height:1.5;color:#7c2d12;font-size:14.5px">
+        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse (A, B, C ou D) pour chacune des 20 questions suivantes (1 point par question).<br><b>Durée :</b> 20 minutes.
       </div>
       <b>Nom :</b><input type="text" id="nom">
       <b>Prénom :</b><input type="text" id="prenom">
@@ -65,9 +51,9 @@ label{display:block;padding:6px 0;cursor:pointer}
   </div>
 </div>
 <script>
-var URL_SCRIPT = "https://google.com";
-var L = ["A. ","B. ","C. ","D. "];
-var Q = [
+var URL_SCRIPT="https://google.com";
+var L=["A. ","B. ","C. ","D. "];
+var Q=[
 {q:"1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",o:["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],a:1},
 {q:"2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",o:["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],a:2},
 {q:"3. Répartition des effectifs de la structure de Mickaël Brugeas ?",o:["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],a:1},
@@ -102,37 +88,16 @@ function lancer(){
     h+='</div>';
   }
   document.getElementById("liste").innerHTML=h;
-  iv=setInterval(function(){
-    t--;
-    var m=Math.floor(t/60),s=t%60;
-    document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-    if(t<=0){clearInterval(iv);envoyer();}
-  },1000);
+  iv=setInterval(function(){t--;var m=Math.floor(t/60),s=t%60;document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(t<=0){clearInterval(iv);envoyer();}},1000);
 }
-function maj(){
-  var c=0;
-  for(var i=0;i<Q.length;i++) if(document.querySelector('input[name="r'+i+'"]:checked')) c++;
-  document.getElementById("prog").innerText=c+"/20";
-}
+function maj(){var c=0;for(var i=0;i<Q.length;i++)if(document.querySelector('input[name="r'+i+'"]:checked'))c++;document.getElementById("prog").innerText=c+"/20";}
 function envoyer(){
-  if(fini)return; fini=true; clearInterval(iv);
-  var sc=0;
-  for(var i=0;i<Q.length;i++){
-    var s=document.querySelector('input[name="r'+i+'"]:checked');
-    if(s && parseInt(s.value)===Q[i].a) sc++;
-  }
-  document.getElementById("ecran2").className="hide";
-  document.getElementById("bar").style.display="none";
-  document.getElementById("ecran3").className="";
+  if(fini)return;fini=true;clearInterval(iv);var sc=0;
+  for(var i=0;i<Q.length;i++){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value)===Q[i].a)sc++;}
+  document.getElementById("ecran2").className="hide";document.getElementById("bar").style.display="none";document.getElementById("ecran3").className="";
   document.getElementById("note").innerText=sc+" / 20";
-  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
-    nom:document.getElementById("nom").value.trim(),
-    prenom:document.getElementById("prenom").value.trim(),
-    groupe:document.getElementById("groupe").value.trim(),
-    score:sc
-  })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({nom:document.getElementById("nom").value.trim(),prenom:document.getElementById("prenom").value.trim(),groupe:document.getElementById("groupe").value.trim(),score:sc})}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
 }
 </script>
 </body>
 </html>
-

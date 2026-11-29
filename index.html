@@ -124,3 +124,15 @@ function envoyer(){
   document.getElementById("ecran2").className="hide";
   document.getElementById("bar").style.display="none";
   document.getElementById("ecran3").className="";
+  document.getElementById("note").innerText=sc+" / 20";
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
+    nom:document.getElementById("nom").value.trim(),
+    prenom:document.getElementById("prenom").value.trim(),
+    groupe:document.getElementById("groupe").value.trim(),
+    score:sc
+  })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
+}
+</script>
+</body>
+</html>
+

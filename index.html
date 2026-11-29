@@ -1,200 +1,56 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Évaluation - Science de gestion (ESC Sfax)</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
-      --accent: #ea580c;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 100%);
-      color: var(--text);
-      margin: 0;
-      padding: 24px 16px;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 780px;
-      margin: auto;
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-    }
-    .banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: white;
-      padding: 28px 32px;
-      text-align: center;
-    }
-    .logo-card {
-      background: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-      text-align: left;
-    }
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      color: #4b5563;
-    }
-    .logo-title {
-      font-weight: 700;
-      font-size: 13.5px;
-      line-height: 1.25;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      color: #475569;
-    }
-    .logo-divider {
-      height: 1.5px;
-      background: #94a3b8;
-      margin: 4px 0;
-      width: 100%;
-    }
-    .logo-city {
-      font-size: 14px;
-      font-weight: 500;
-      color: #64748b;
-    }
-    .badge {
-      display: block;
-      width: fit-content;
-      margin: 0 auto 10px auto;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .banner h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
-    .banner p { margin: 0; font-size: 14px; opacity: 0.9; }
-    .content { padding: 32px; }
-    .alert-box {
-      background: #fff7ed;
-      border-left: 4px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      color: #9a3412;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-    .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 600px) { .grid-inputs { grid-template-columns: 1fr; } }
-    .form-group { margin-bottom: 18px; }
-    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #334155; }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      background-color: white;
-      color: var(--text);
-      font-family: inherit;
-    }
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--primary-hover);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-    .btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 14px 24px;
-      font-size: 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 100%;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
-    }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-submit { background: var(--success); margin-top: 10px; }
-    .btn-submit:hover { background: #15803d; }
-    #sticky-header {
-      position: sticky;
-      top: 12px;
-      background: #0f172a;
-      color: white;
-      padding: 14px 20px;
-      border-radius: 12px;
-      margin: 16px 24px 0 24px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 100;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
-    }
-    #sticky-header.urgent { background: var(--danger); }
-    .status-row { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
-    .timer-pill { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 8px; font-size: 17px; }
-    .progress-track { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: #f97316; border-radius: 999px; transition: width 0.3s ease; }
-    .question-card { background: #f8fafc; border: 1px solid var(--border); padding: 20px; border-radius: 12px; margin-bottom: 18px; }
-    .question-title { font-weight: 600; font-size: 15.5px; margin: 0 0 14px 0; color: #0f172a; line-height: 1.45; }
-    .option-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: white;
-      border: 1.5px solid var(--border);
-      padding: 11px 14px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 14.5px;
-    }
-    .option-label:hover { border-color: #93c5fd; background: #eff6ff; }
-    .option-label input[type="radio"] { accent-color: var(--primary-hover); width: 17px; height: 17px; margin: 0; }
-    .hidden { display: none !important; }
-    #result-screen { text-align: center; padding: 30px 10px; }
-    .score-circle {
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: var(--success);
-      border: 4px solid #86efac;
-      margin: 20px auto;
-    }
-    .score-circle span:first-child { font-size: 38px; font-weight: 700; line-height: 1; }
-    .score-circle span:last-child { font-size: 14px; font-weight: 600; margin-top: 4px; color: #166534; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation - Science de gestion (ESC Sfax)</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#e0e7ff,#f1f5f9);color:#1e293b;margin:0;padding:24px 16px;min-height:100vh}
+.container{max-width:780px;margin:auto;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden}
+.banner{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:26px 24px;text-align:center}
+.logo-card{background:#fff;display:inline-flex;align-items:center;gap:14px;padding:10px 20px;border-radius:12px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);text-align:left}
+.logo-text{display:flex;flex-direction:column}
+.logo-title{font-weight:700;font-size:13px;line-height:1.25;text-transform:uppercase;color:#475569}
+.logo-divider{height:1.5px;background:#94a3b8;margin:4px 0;width:100%}
+.logo-city{font-size:14px;font-weight:500;color:#64748b}
+.badge{display:block;width:fit-content;margin:0 auto 10px;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:600;text-transform:uppercase}
+.banner h1{margin:0 0 6px;font-size:23px}
+.banner p{margin:0;font-size:14px;opacity:.9}
+.content{padding:28px}
+.alert-box{background:#fff7ed;border-left:4px solid #ea580c;padding:14px 18px;border-radius:8px;font-size:14px;color:#9a3412;margin-bottom:22px;line-height:1.5}
+.grid-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.grid-inputs{grid-template-columns:1fr}}
+.form-group{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#334155}
+input[type="text"]{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:15px}
+input[type="text"]:focus{outline:none;border-color:#1d4ed8}
+.btn{background:#1e3a8a;color:#fff;border:none;padding:14px 24px;font-size:16px;border-radius:10px;cursor:pointer;width:100%;font-weight:600}
+.btn:hover{background:#1d4ed8}
+.btn-submit{background:#16a34a;margin-top:10px}
+.btn-submit:hover{background:#15803d}
+#sticky-header{position:sticky;top:12px;background:#0f172a;color:#fff;padding:14px 20px;border-radius:12px;margin:16px 24px 0;display:none;flex-direction:column;gap:10px;z-index:100}
+#sticky-header.urgent{background:#dc2626}
+.status-row{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.timer-pill{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:8px;font-size:17px}
+.progress-track{width:100%;height:8px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#f97316;border-radius:999px;transition:width .3s}
+.question-card{background:#f8fafc;border:1px solid #e2e8f0;padding:18px;border-radius:12px;margin-bottom:16px}
+.question-title{font-weight:600;font-size:15.5px;margin:0 0 12px;color:#0f172a}
+.option-label{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e2e8f0;padding:10px 14px;border-radius:8px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.option-label:hover{border-color:#93c5fd;background:#eff6ff}
+.hidden{display:none!important}
+#result-screen{text-align:center;padding:30px 10px}
+.score-circle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;width:150px;height:150px;border-radius:50%;background:#dcfce7;color:#16a34a;border:4px solid #86efac;margin:20px auto}
+.score-circle span:first-child{font-size:38px;font-weight:700}
+.score-circle span:last-child{font-size:14px;font-weight:600;color:#166534}
+</style>
 </head>
 <body>
-
 <div class="container">
   <div class="banner">
     <div class="logo-card">
-      <svg width="48" height="58" viewBox="0 0 100 120" fill="none" xmlns="http://w3.org">
+      <svg width="46" height="56" viewBox="0 0 100 120" fill="none">
         <path d="M55 5C32 32 10 62 12 88C13 102 25 112 42 110C30 104 24 94 25 81C27 60 44 35 55 5Z" fill="#ea580c"/>
         <path d="M68 25C46 48 30 70 33 90C35 101 46 108 62 105C72 103 82 95 88 84C76 92 63 95 54 91C45 87 44 75 51 61C56 50 63 38 68 25Z" fill="#f97316"/>
         <path d="M56 97C67 99 80 94 92 80C86 98 72 112 54 113C43 114 33 109 28 102C37 104 47 95 56 97Z" fill="#fb923c"/>
@@ -215,30 +71,17 @@
       <span>Progression : <strong id="progress-text">0 / 20</strong></span>
       <span class="timer-pill">⏱️ <span id="time">20:00</span></span>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progress-bar"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
   </div>
 
   <div class="content">
     <div id="login-screen">
-      <div class="alert-box">
-        <strong>Consignes de l'épreuve :</strong> Vous disposez de <strong>20 minutes</strong> pour répondre aux 20 questions. La copie sera envoyée automatiquement à la fin du temps imparti.
-      </div>
+      <div class="alert-box"><strong>Consignes de l'épreuve :</strong> Vous disposez de <strong>20 minutes</strong> pour répondre aux 20 questions. La copie sera envoyée automatiquement à la fin du temps imparti.</div>
       <div class="grid-inputs">
-        <div class="form-group">
-          <label for="nom">Nom</label>
-          <input type="text" id="nom">
-        </div>
-        <div class="form-group">
-          <label for="prenom">Prénom</label>
-          <input type="text" id="prenom">
-        </div>
+        <div class="form-group"><label for="nom">Nom</label><input type="text" id="nom"></div>
+        <div class="form-group"><label for="prenom">Prénom</label><input type="text" id="prenom"></div>
       </div>
-      <div class="form-group">
-        <label for="groupe">Groupe</label>
-        <input type="text" id="groupe">
-      </div>
+      <div class="form-group"><label for="groupe">Groupe</label><input type="text" id="groupe"></div>
       <button type="button" class="btn" onclick="demarrerTest()">Commencer le test (20 min) →</button>
     </div>
 
@@ -248,21 +91,23 @@
     </div>
 
     <div id="result-screen" class="hidden">
-      <h2 style="margin-top:0; color:#0f172a;">Épreuve terminée !</h2>
-      <p id="status-msg" style="color:var(--muted);">Enregistrement de votre note en cours...</p>
-      <div class="score-circle">
-        <span id="final-score">-</span>
-        <span>Note sur 20</span>
-      </div>
-      <p style="font-size:14px; color:var(--muted);">Vos réponses ont été enregistrées. Vous pouvez fermer cette page.</p>
+      <h2 style="margin-top:0;color:#0f172a">Épreuve terminée !</h2>
+      <p id="status-msg" style="color:#64748b">Enregistrement de votre note en cours...</p>
+      <div class="score-circle"><span id="final-score">-</span><span>Note sur 20</span></div>
+      <p style="font-size:14px;color:#64748b">Vos réponses ont été enregistrées. Vous pouvez fermer cette page.</p>
     </div>
   </div>
 </div>
 
 <script>
-  const SCRIPT_URL = "COLLEZ_VOTRE_URL_ICI";
-
-  const questions = [
-    { q: "1. Quel est le statut juridique et le cœur de métier de l'entreprise dirigée par Mickaël Brugeas ?", opts: ["Une société anonyme spécialisée dans le transport aérien.", "Une société coopérative spécialisée dans les colonies de vacances.", "Une auto-entreprise spécialisée dans la restauration rapide.", "Une association sportive spécialisée dans l'équipement industriel."], ans: 1 },
-    { q: "2. Quel constat chiffré illustre l'impact de l'arrêt de l'activité sur la société de Mickaël Brugeas ?", opts: ["Une baisse de 15 % du chiffre d'affaires sur un an.", "Une baisse de 50 % du chiffre d'affaires en six mois.", "Une chute de 85 % du chiffre d'affaires sur un an.", "Une hausse de 20 % des coûts de production."], ans: 2 },
-
+const SCRIPT_URL = "COLLEZ_VOTRE_URL_ICI";
+const questions = [
+  {q:"1. Quel est le statut juridique et le cœur de métier de l'entreprise dirigée par Mickaël Brugeas ?",opts:["Une société anonyme spécialisée dans le transport aérien.","Une société coopérative spécialisée dans les colonies de vacances.","Une auto-entreprise spécialisée dans la restauration rapide.","Une association sportive spécialisée dans l'équipement industriel."],ans:1},
+  {q:"2. Quel constat chiffré illustre l'impact de l'arrêt de l'activité sur la société de Mickaël Brugeas ?",opts:["Une baisse de 15 % du chiffre d'affaires sur un an.","Une baisse de 50 % du chiffre d'affaires en six mois.","Une chute de 85 % du chiffre d'affaires sur un an.","Une hausse de 20 % des coûts de production."],ans:2},
+  {q:"3. Comment se répartissent les effectifs de la structure dirigée par Mickaël Brugeas ?",opts:["Cinq collaborateurs fixes et huit cents occasionnels.","Huit collaborateurs fixes et cinq cents occasionnels.","Cinquante collaborateurs fixes et huit occasionnels.","Huit collaborateurs fixes et cinquante occasionnels."],ans:1},
+  {q:"4. Quel effort financier a été consenti collectivement au sein de l'entreprise sur l'année 2020 ?",opts:["Le gel des primes de fin d'année uniquement.","Une diminution de 15 % des salaires pour tous.","Une suppression totale des salaires pendant six mois.","Une augmentation du temps de travail sans rémunération."],ans:1},
+  {q:"5. Quels dispositifs publics permettent à l'entreprise de survivre face à l'effondrement de son activité ?",opts:["Exonération totale d'impôts, subventions européennes et crédit-bail.","Chômage partiel, fonds de solidarité et prêts garantis par l'État.","Prime à l'embauche, chèques-vacances et exonération de TVA.","Plan de relance industriel, microcrédit et aides à l'exportation."],ans:1},
+  {q:"6. Quel réseau professionnel apporte un soutien moral et d'échange à Mickaël Brugeas ?",opts:["Le syndicat national de l'hôtellerie et du tourisme.","La Chambre de commerce et d'industrie de Paris.","Le Centre des jeunes dirigeants et ses adhérents.","La Banque publique d'investissement (Bpifrance)."],ans:2},
+  {q:"7. Quelle disparité apparaît entre les dirigeants de PME réunis lors de la rencontre ?",opts:["Tous les secteurs connaissent exactement la même baisse de revenus.","Seules les entreprises industrielles sont en difficulté financière.","Certains s'en sortent bien tandis que d'autres subissent des difficultés.","Aucune entreprise présente n'a eu recours aux aides publiques."],ans:2},
+  {q:"8. Quelle dimension pèse lourdement lorsque le dirigeant envisage la question du licenciement ?",opts:["Le coût administratif des procédures judiciaires.","L'impact psychologique sur les équipes et la structure.","L'opposition systématique des actionnaires majoritaires.","La perte immédiate des subventions municipales."],ans:1},
+  {q:"9. Quel est le principal manque exprimé par les dirigeants malgré les aides gouvernementales ?",opts:["Le manque de locaux disponibles pour stocker les marchandises.","Le manque de visibilité sur l'avenir et l'activité.","Le manque de personnel qualifié dans le secteur numérique.","Le manque d'accès aux réseaux bancaires internationaux."],ans:1},

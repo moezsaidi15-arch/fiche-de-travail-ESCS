@@ -101,7 +101,7 @@ function envoyer(){
   Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
   var val = document.getElementById("nom").value.trim() + "|" + document.getElementById("prenom").value.trim() + "|" + document.getElementById("groupe").value.trim() + "|" + sc;
   var ifr = document.createElement("iframe"); ifr.name = "f_rep"; ifr.style.display = "none"; document.body.appendChild(ifr);
-  var frm = document.createElement("form"); frm.method = "POST"; frm.action = URL_SCRIPT; frm.target = "f_rep";
+  var frm = document.createElement("form"); frm.method = "GET"; frm.action = URL_SCRIPT; frm.target = "f_rep";
   var inp = document.createElement("input"); inp.type = "hidden"; inp.name = "d"; inp.value = val; frm.appendChild(inp);
   document.body.appendChild(frm); frm.submit();
 

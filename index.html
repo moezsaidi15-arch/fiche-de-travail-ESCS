@@ -8,8 +8,9 @@
 body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
 .box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
 .top{background:#1e3a8a;color:#fff;padding:24px;text-align:center}
-.logo-box{background:#fff;display:inline-block;padding:10px 20px;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.logo-box img{height:55px;display:block;margin:auto}
+.logo-box{background:#fff;display:inline-flex;align-items:center;gap:14px;padding:10px 22px;border-radius:10px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);text-align:left}
+.logo-txt{color:#334155;font-weight:bold;font-size:13px;line-height:1.25}
+.logo-sub{color:#475569;font-weight:normal;font-size:13px;border-top:1px solid #cbd5e1;margin-top:3px;padding-top:2px}
 .body{padding:24px}
 input[type=text]{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
@@ -25,7 +26,15 @@ label{display:block;padding:6px 0;cursor:pointer}
 <div class="box">
   <div class="top">
     <div class="logo-box">
-      <img src="logo.png" alt="École Supérieure de Commerce de Sfax" onerror="this.outerHTML='<b style=\'color:#475569;font-size:13px\'>ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</b>'">
+      <svg width="46" height="54" viewBox="0 0 100 120" xmlns="http://w3.org">
+        <path d="M58 5 C35 30, 15 65, 22 95 C27 112, 48 116, 66 105 C42 108, 32 92, 36 72 C41 48, 55 25, 58 5 Z" fill="#f97316"/>
+        <path d="M68 35 C50 55, 42 78, 48 96 C53 108, 68 110, 82 100 C64 102, 56 90, 60 74 C63 60, 70 46, 68 35 Z" fill="#fb923c"/>
+        <path d="M75 68 C64 78, 60 90, 66 98 C72 104, 84 102, 92 92 C82 95, 74 88, 76 78 Z" fill="#fdba74"/>
+      </svg>
+      <div>
+        <div class="logo-txt">ÉCOLE SUPÉRIEURE<br>DE COMMERCE</div>
+        <div class="logo-sub">Sfax</div>
+      </div>
     </div>
     <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
     <div>Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
@@ -51,8 +60,9 @@ label{display:block;padding:6px 0;cursor:pointer}
     </div>
     <div id="ecran3" class="hide" style="text-align:center;padding:30px">
       <h2>Test terminé !</h2>
-      <h1 id="note" style="color:#16a34a;font-size:42px"></h1>
-      <p id="msg">Enregistrement en cours...</p>
+      <div style="font-size:18px;color:#475569;margin-top:10px">Votre note finale est :</div>
+      <h1 id="note" style="color:#16a34a;font-size:48px;margin:15px 0">0 / 20</h1>
+      <p id="msg" style="font-weight:bold;color:#1e3a8a">Enregistrement en cours...</p>
     </div>
   </div>
 </div>
@@ -114,17 +124,3 @@ function envoyer(){
     var s=document.querySelector('input[name="r'+i+'"]:checked');
     if(s && parseInt(s.value)===item.r) sc++;
   });
-  document.getElementById("ecran2").className="hide";
-  document.getElementById("bar").style.display="none";
-  document.getElementById("ecran3").className="";
-  document.getElementById("note").innerText=sc+" / 20";
-  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
-    nom:document.getElementById("nom").value.trim(),
-    prenom:document.getElementById("prenom").value.trim(),
-    groupe:document.getElementById("groupe").value.trim(),
-    score:sc
-  })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
-}
-</script>
-</body>
-</html>

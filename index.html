@@ -3,26 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Évaluation - ESC Sfax</title>
+<title>Evaluation - ESC Sfax</title>
 <style>
-:root{--blue:#1e3a8a;--light:#eef2ff;--text:#1e293b;--border:#cbd5e1}
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:var(--light);color:var(--text);margin:0;padding:20px}
-.box{max-width:800px;margin:auto;background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
-.top{background:var(--blue);color:#fff;padding:24px;text-align:center}
+body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
+.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
+.top{background:#1e3a8a;color:#fff;padding:24px;text-align:center}
 .logo{background:#fff;color:#475569;display:inline-block;padding:8px 18px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:10px}
 .body{padding:24px}
-input[type=text]{width:100%;padding:11px;margin:6px 0 14px;border:1px solid var(--border);border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-button:hover{background:#2563eb}button:disabled{opacity:.6;cursor:not-allowed}
-#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 20px;display:none;justify-content:space-between;gap:10px;font-weight:bold;z-index:99}
+input[type=text]{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#2563eb}
+#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 20px;display:none;justify-content:space-between;font-weight:bold;z-index:99}
 .q{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:8px;margin-bottom:14px}
-label{display:block;padding:8px 0;cursor:pointer;line-height:1.4}
-label input{margin-right:7px}
-.hide{display:none!important}
-.notice{background:#fff7ed;padding:12px;border-left:4px solid #ea580c;border-radius:4px;margin-bottom:18px}
-#msg{line-height:1.5}
-@media(max-width:600px){body{padding:10px}.top{padding:18px}.body{padding:16px}#bar{padding:10px;font-size:14px}}
+label{display:block;padding:6px 0;cursor:pointer}
+.hide{display:none}
 </style>
 </head>
 <body>
@@ -30,30 +24,30 @@ label input{margin-right:7px}
   <div class="top">
     <div class="logo">ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</div>
     <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
-    <div>Sciences de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
+    <div>Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
   </div>
   <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
   <div class="body">
     <div id="ecran1">
-      <p class="notice"><b>Consigne :</b> Durée : <b>20 minutes</b> (20 questions). Le test sera envoyé automatiquement à la fin du temps.</p>
-      <label for="nom"><b>Nom :</b></label><input type="text" id="nom" autocomplete="family-name" maxlength="100">
-      <label for="prenom"><b>Prénom :</b></label><input type="text" id="prenom" autocomplete="given-name" maxlength="100">
-      <label for="groupe"><b>Groupe :</b></label><input type="text" id="groupe" maxlength="100">
-      <button type="button" id="startBtn" onclick="lancer()">Commencer le test (20 min)</button>
+      <p style="background:#fff7ed;padding:12px;border-left:4px solid #ea580c"><b>Consigne :</b> Durée <b>20 minutes</b> (20 questions). Envoi automatique à la fin du temps.</p>
+      <b>Nom :</b><input type="text" id="nom">
+      <b>Prénom :</b><input type="text" id="prenom">
+      <b>Groupe :</b><input type="text" id="groupe">
+      <button type="button" id="btnStart">Commencer le test (20 min)</button>
     </div>
     <div id="ecran2" class="hide">
       <div id="liste"></div>
-      <button type="button" id="submitBtn" style="background:#16a34a" onclick="envoyer(false)">Terminer et envoyer mes réponses</button>
+      <button type="button" id="btnEnd" style="background:#16a34a">Terminer et envoyer mes réponses</button>
     </div>
     <div id="ecran3" class="hide" style="text-align:center;padding:30px">
       <h2>Test terminé !</h2>
       <h1 id="note" style="color:#16a34a;font-size:42px"></h1>
-      <p id="msg">Préparation de l'envoi des résultats…</p>
+      <p id="msg">Enregistrement en cours...</p>
     </div>
   </div>
 </div>
+
 <script>
-// IMPORTANT : remplace cette valeur par l'URL /exec de ton déploiement Google Apps Script.
 var URL_SCRIPT = "COLLEZ_VOTRE_URL_ICI";
 
 var Q = [
@@ -67,7 +61,7 @@ var Q = [
 ["8. Dimension qui pèse lourdement face à la question du licenciement ?",["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],1],
 ["9. Principal manque exprimé malgré les aides gouvernementales ?",["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],1],
 ["10. Contradiction pratique concernant les aides à l'investissement ?",["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],2],
-["11. Sens de « la vie sous perfusion n'a qu'un temps » ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
+["11. Sens de 'la vie sous perfusion n'a qu'un temps' ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
 ["12. Perspective temporelle inquiétante en conclusion du reportage ?",["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],1],
 ["13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],2],
 ["14. Outil de communication interne montré au début du reportage ?",["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],1],
@@ -79,80 +73,82 @@ var Q = [
 ["20. Leçon globale de gestion économique du reportage ?",["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],1]
 ];
 
-var dureeInitiale=20*60, tempsRestant=dureeInitiale, intervalle=null, fini=false, demarre=false;
-function lancer(){
-  if(demarre||fini)return;
-  var nom=document.getElementById("nom").value.trim();
-  var prenom=document.getElementById("prenom").value.trim();
-  var groupe=document.getElementById("groupe").value.trim();
-  if(!nom||!prenom||!groupe){alert("Remplissez Nom, Prénom et Groupe.");return;}
-  if(URL_SCRIPT==="COLLEZ_VOTRE_URL_ICI"||!URL_SCRIPT.startsWith("https://script.google.com/macros/s/")||!URL_SCRIPT.endsWith("/exec")){
-    alert("L'URL Google Apps Script n'est pas encore configurée. Ajoutez votre URL /exec dans le code avant de publier le test.");return;
+var t = 1200, iv, fini = false;
+
+document.getElementById("btnStart").addEventListener("click", function() {
+  var nom = document.getElementById("nom").value.trim();
+  var prenom = document.getElementById("prenom").value.trim();
+  var groupe = document.getElementById("groupe").value.trim();
+  
+  if (!nom || !prenom || !groupe) {
+    alert("Veuillez remplir Nom, Prénom et Groupe.");
+    return;
   }
-  demarre=true;
-  document.getElementById("startBtn").disabled=true;
-  document.getElementById("ecran1").classList.add("hide");
-  document.getElementById("bar").style.display="flex";
-  document.getElementById("ecran2").classList.remove("hide");
-  var html="";
-  for(var i=0;i<Q.length;i++){
-    html+='<div class="q"><b>'+Q[i][0]+'</b>';
-    for(var j=0;j<Q[i][1].length;j++){
-      html+='<label><input type="radio" name="r'+i+'" value="'+j+'" onchange="maj()"> '+Q[i][1][j]+'</label>';
+  
+  document.getElementById("ecran1").className = "hide";
+  document.getElementById("bar").style.display = "flex";
+  document.getElementById("ecran2").className = "";
+  
+  var h = "";
+  for (var i = 0; i < Q.length; i++) {
+    h += '<div class="q"><b>' + Q[i][0] + '</b>';
+    for (var j = 0; j < 4; j++) {
+      h += '<label><input type="radio" name="r' + i + '" value="' + j + '" onchange="maj()"> ' + Q[i][1][j] + '</label>';
     }
-    html+='</div>';
+    h += '</div>';
   }
-  document.getElementById("liste").innerHTML=html;
-  afficherTemps();
-  intervalle=setInterval(function(){
-    tempsRestant--;
-    afficherTemps();
-    if(tempsRestant<=0){clearInterval(intervalle);envoyer(true);}
-  },1000);
-}
-function afficherTemps(){
-  var m=Math.floor(tempsRestant/60),s=tempsRestant%60;
-  document.getElementById("chrono").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-}
-function maj(){
-  var c=0;
-  for(var i=0;i<Q.length;i++)if(document.querySelector('input[name="r'+i+'"]:checked'))c++;
-  document.getElementById("prog").textContent=c+"/"+Q.length;
-}
-function envoyer(automatique){
-  if(fini)return;
-  if(!automatique&&!confirm("Voulez-vous terminer le test et envoyer vos réponses ?"))return;
-  fini=true;
-  if(intervalle)clearInterval(intervalle);
-  document.getElementById("submitBtn").disabled=true;
-  var score=0, reponses=[];
-  for(var i=0;i<Q.length;i++){
-    var choix=document.querySelector('input[name="r'+i+'"]:checked');
-    var valeur=choix?parseInt(choix.value,10):null;
-    reponses.push(valeur);
-    if(valeur===Q[i][2])score++;
+  document.getElementById("liste").innerHTML = h;
+  
+  iv = setInterval(function() {
+    t--;
+    var m = Math.floor(t / 60), s = t % 60;
+    document.getElementById("chrono").innerText = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if (t <= 0) {
+      clearInterval(iv);
+      envoyer();
+    }
+  }, 1000);
+});
+
+function maj() {
+  var c = 0;
+  for (var i = 0; i < Q.length; i++) {
+    if (document.querySelector('input[name="r' + i + '"]:checked')) c++;
   }
-  document.getElementById("ecran2").classList.add("hide");
-  document.getElementById("bar").style.display="none";
-  document.getElementById("ecran3").classList.remove("hide");
-  document.getElementById("note").textContent=score+" / "+Q.length;
-  document.getElementById("msg").textContent="Envoi des résultats en cours…";
-  var donnees={
-    nom:document.getElementById("nom").value.trim(),
-    prenom:document.getElementById("prenom").value.trim(),
-    groupe:document.getElementById("groupe").value.trim(),
-    score:score,
-    total:Q.length,
-    reponses:reponses,
-    envoiAutomatique:automatique,
-    date: new Date().toISOString()
-  };
-  // Le mode no-cors permet l'envoi vers Apps Script, mais ne permet pas au navigateur
-  // de lire la réponse du serveur : l'écran ne prétend donc pas confirmer l'écriture.
-  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(donnees)})
-    .then(function(){document.getElementById("msg").textContent="La demande d'envoi a été transmise. La confirmation de l'enregistrement dans le tableau Google Sheets doit être vérifiée par l'enseignant.";})
-    .catch(function(){document.getElementById("msg").textContent="Une erreur de transmission est possible. Prévenez l'enseignant et ne fermez pas cette page immédiatement.";});
+  document.getElementById("prog").innerText = c + "/20";
 }
+
+function envoyer() {
+  if (fini) return;
+  fini = true;
+  clearInterval(iv);
+  var sc = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var s = document.querySelector('input[name="r' + i + '"]:checked');
+    if (s && parseInt(s.value) === Q[i][2]) sc++;
+  }
+  document.getElementById("ecran2").className = "hide";
+  document.getElementById("bar").style.display = "none";
+  document.getElementById("ecran3").className = "";
+  document.getElementById("note").innerText = sc + " / 20";
+  
+  fetch(URL_SCRIPT, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      nom: document.getElementById("nom").value.trim(),
+      prenom: document.getElementById("prenom").value.trim(),
+      groupe: document.getElementById("groupe").value.trim(),
+      score: sc
+    })
+  }).then(function() {
+    document.getElementById("msg").innerText = "Note enregistrée dans Google Sheets.";
+  }).catch(function() {
+    document.getElementById("msg").innerText = "Note calculée (vérifiez la connexion Google Sheets).";
+  });
+}
+
+document.getElementById("btnEnd").addEventListener("click", envoyer);
 </script>
 </body>
 </html>

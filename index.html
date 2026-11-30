@@ -5,94 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Évaluation - ESC Sfax</title>
 <style>
-body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:16px}
-.box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.1);overflow:hidden}
-.top{background:#1e3a8a;color:#fff;padding:20px;text-align:center}
-.lg{background:#fff;color:#57534e;display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:10px;margin-bottom:10px;text-align:left}
-.body{padding:22px}
-input[type=text]{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 18px;display:none;justify-content:space-between;font-weight:bold;z-index:99}
-.q{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:8px;margin-bottom:12px}
-label{display:block;padding:5px 0;cursor:pointer}
-.hide{display:none}
+:root{--blue:#1e3a8a;--light:#eef2ff;--text:#1e293b;--border:#cbd5e1}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text);margin:0;padding:20px}
+.box{max-width:800px;margin:auto;background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
+.top{background:var(--blue);color:#fff;padding:24px;text-align:center}
+.logo{background:#fff;color:#475569;display:inline-block;padding:8px 18px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:10px}
+.body{padding:24px}
+input[type=text]{width:100%;padding:11px;margin:6px 0 14px;border:1px solid var(--border);border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+button:hover{background:#2563eb}button:disabled{opacity:.6;cursor:not-allowed}
+#bar{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 20px;display:none;justify-content:space-between;gap:10px;font-weight:bold;z-index:99}
+.q{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:8px;margin-bottom:14px}
+label{display:block;padding:8px 0;cursor:pointer;line-height:1.4}
+label input{margin-right:7px}
+.hide{display:none!important}
+.notice{background:#fff7ed;padding:12px;border-left:4px solid #ea580c;border-radius:4px;margin-bottom:18px}
+#msg{line-height:1.5}
+@media(max-width:600px){body{padding:10px}.top{padding:18px}.body{padding:16px}#bar{padding:10px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="box">
   <div class="top">
-    <div class="lg">
-      <svg width="40" height="54" viewBox="0 0 100 135"><path d="M66 4C40 36 12 72 15 104C17 122 33 132 54 129C38 122 30 109 32 93C35 68 54 38 66 4Z" fill="#f97316"/><path d="M76 34C52 60 35 84 38 106C40 119 53 127 72 123C84 120 94 111 98 99C86 108 72 111 61 107C50 102 49 88 57 72C63 59 71 46 76 34Z" fill="#fb923c"/><path d="M62 114C75 117 89 111 98 96C92 117 77 132 56 133C43 134 31 128 26 120C36 123 50 112 62 114Z" fill="#f59e0b"/></svg>
-      <div><b style="font-size:13px;line-height:1.2;display:block">ÉCOLE SUPÉRIEURE<br>DE COMMERCE</b><hr style="margin:4px 0;border:0;border-top:1px solid #78716c"><span style="font-size:13px">Sfax</span></div>
-    </div>
-    <h2 style="margin:4px 0">Covid-19 en France : Les PME</h2>
-    <div style="font-size:14px">Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
+    <div class="logo">ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</div>
+    <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
+    <div>Sciences de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
   </div>
   <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
   <div class="body">
     <div id="ecran1">
-      <div style="background:#fff7ed;padding:12px 15px;border-left:4px solid #f97316;margin-bottom:16px;line-height:1.5;color:#7c2d12;font-size:14.5px">
-        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse (A, B, C ou D) pour chacune des 20 questions suivantes (1 point par question).<br><b>Durée :</b> 20 minutes.
-      </div>
-      <b>Nom :</b><input type="text" id="nom">
-      <b>Prénom :</b><input type="text" id="prenom">
-      <b>Groupe :</b><input type="text" id="groupe">
-      <button type="button" onclick="lancer()">Commencer le test (20 min)</button>
+      <p class="notice"><b>Consigne :</b> Durée : <b>20 minutes</b> (20 questions). Le test sera envoyé automatiquement à la fin du temps.</p>
+      <label for="nom"><b>Nom :</b></label><input type="text" id="nom" autocomplete="family-name" maxlength="100">
+      <label for="prenom"><b>Prénom :</b></label><input type="text" id="prenom" autocomplete="given-name" maxlength="100">
+      <label for="groupe"><b>Groupe :</b></label><input type="text" id="groupe" maxlength="100">
+      <button type="button" id="startBtn" onclick="lancer()">Commencer le test (20 min)</button>
     </div>
     <div id="ecran2" class="hide">
       <div id="liste"></div>
-      <button type="button" style="background:#16a34a" onclick="envoyer()">Terminer et envoyer mes réponses</button>
+      <button type="button" id="submitBtn" style="background:#16a34a" onclick="envoyer(false)">Terminer et envoyer mes réponses</button>
     </div>
     <div id="ecran3" class="hide" style="text-align:center;padding:30px">
       <h2>Test terminé !</h2>
       <h1 id="note" style="color:#16a34a;font-size:42px"></h1>
-      <p id="msg">Enregistrement en cours...</p>
+      <p id="msg">Préparation de l'envoi des résultats…</p>
     </div>
   </div>
 </div>
 <script>
-var URL_SCRIPT="https://google.com";
-var L=["A. ","B. ","C. ","D. "];
-var Q=[
-{q:"1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",o:["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],a:1},
-{q:"2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",o:["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],a:2},
-{q:"3. Répartition des effectifs de la structure de Mickaël Brugeas ?",o:["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],a:1},
-{q:"4. Effort financier consenti collectivement en 2020 ?",o:["Gel des primes uniquement","Diminution de 15 % des salaires pour tous","Suppression totale des salaires (6 mois)","Heures supplémentaires non payées"],a:1},
-{q:"5. Dispositifs publics permettant à l'entreprise de survivre ?",o:["Exonération d'impôts et crédit-bail","Chômage partiel, fonds de solidarité et PGE","Prime à l'embauche et chèques-vacances","Microcrédit et aides à l'exportation"],a:1},
-{q:"6. Réseau professionnel apportant un soutien moral à Mickaël Brugeas ?",o:["Syndicat de l'hôtellerie","CCI de Paris","Centre des jeunes dirigeants (CJD)","Bpifrance"],a:2},
-{q:"7. Disparité observée entre les dirigeants de PME réunis ?",o:["Même baisse de revenus pour tous","Seule l'industrie est en difficulté","Certains s'en sortent bien, d'autres souffrent","Aucun recours aux aides publiques"],a:2},
-{q:"8. Dimension qui pèse lourdement face à la question du licenciement ?",o:["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],a:1},
-{q:"9. Principal manque exprimé malgré les aides gouvernementales ?",o:["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],a:1},
-{q:"10. Contradiction pratique concernant les aides à l'investissement ?",o:["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],a:2},
-{q:"11. Sens de « la vie sous perfusion n'a qu'un temps » ?",o:["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],a:1},
-{q:"12. Perspective temporelle inquiétante en conclusion du reportage ?",o:["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],a:1},
-{q:"13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",o:["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],a:2},
-{q:"14. Outil de communication interne montré au début du reportage ?",o:["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],a:1},
-{q:"15. Notion de gestion illustrée par le maintien malgré -85 % de CA ?",o:["Délocalisation","Résilience organisationnelle face à un choc","Fusion-acquisition","Optimisation fiscale"],a:1},
-{q:"16. Risque de gestion d'un appui durable sur les aides publiques ?",o:["Perte du statut coopératif","Fragilité structurelle à la fin des dispositifs","Interdiction de recruter pendant 5 ans","Vente obligatoire des actifs"],a:1},
-{q:"17. Pourquoi réembaucher est-il délicat pour les dirigeants ?",o:["Salaires demandés trop élevés","Visibilité insuffisante sur la reprise","Interdiction légale d'embaucher","Fermeture des formations"],a:1},
-{q:"18. Rôle des échanges entre pairs dans le groupe de dirigeants ?",o:["Négocier les tarifs fournisseurs","Partager les réalités et rompre l'isolement","Rédiger des lois","Fusionner les entreprises"],a:1},
-{q:"19. Donnée mesurant le ralentissement dans les colonies de vacances ?",o:["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],a:1},
-{q:"20. Leçon globale de gestion économique du reportage ?",o:["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],a:1}
+// IMPORTANT : remplace cette valeur par l'URL /exec de ton déploiement Google Apps Script.
+var URL_SCRIPT = "COLLEZ_VOTRE_URL_ICI";
+
+var Q = [
+["1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],1],
+["2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],2],
+["3. Répartition des effectifs de la structure de Mickaël Brugeas ?",["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],1],
+["4. Effort financier consenti collectivement en 2020 ?",["Gel des primes uniquement","Diminution de 15 % des salaires pour tous","Suppression totale des salaires (6 mois)","Heures supplémentaires non payées"],1],
+["5. Dispositifs publics permettant à l'entreprise de survivre ?",["Exonération d'impôts et crédit-bail","Chômage partiel, fonds de solidarité et PGE","Prime à l'embauche et chèques-vacances","Microcrédit et aides à l'exportation"],1],
+["6. Réseau professionnel apportant un soutien moral à Mickaël Brugeas ?",["Syndicat de l'hôtellerie","CCI de Paris","Centre des jeunes dirigeants (CJD)","Bpifrance"],2],
+["7. Disparité observée entre les dirigeants de PME réunis ?",["Même baisse de revenus pour tous","Seule l'industrie est en difficulté","Certains s'en sortent bien, d'autres souffrent","Aucun recours aux aides publiques"],2],
+["8. Dimension qui pèse lourdement face à la question du licenciement ?",["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],1],
+["9. Principal manque exprimé malgré les aides gouvernementales ?",["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],1],
+["10. Contradiction pratique concernant les aides à l'investissement ?",["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],2],
+["11. Sens de « la vie sous perfusion n'a qu'un temps » ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
+["12. Perspective temporelle inquiétante en conclusion du reportage ?",["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],1],
+["13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],2],
+["14. Outil de communication interne montré au début du reportage ?",["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],1],
+["15. Notion de gestion illustrée par le maintien malgré -85 % de CA ?",["Délocalisation","Résilience organisationnelle face à un choc","Fusion-acquisition","Optimisation fiscale"],1],
+["16. Risque de gestion d'un appui durable sur les aides publiques ?",["Perte du statut coopératif","Fragilité structurelle à la fin des dispositifs","Interdiction de recruter pendant 5 ans","Vente obligatoire des actifs"],1],
+["17. Pourquoi réembaucher est-il délicat pour les dirigeants ?",["Salaires demandés trop élevés","Visibilité insuffisante sur la reprise","Interdiction légale d'embaucher","Fermeture des formations"],1],
+["18. Rôle des échanges entre pairs dans le groupe de dirigeants ?",["Négocier les tarifs fournisseurs","Partager les réalités et rompre l'isolement","Rédiger des lois","Fusionner les entreprises"],1],
+["19. Donnée mesurant le ralentissement dans les colonies de vacances ?",["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],1],
+["20. Leçon globale de gestion économique du reportage ?",["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],1]
 ];
-var t=1200,iv,fini=false;
+
+var dureeInitiale=20*60, tempsRestant=dureeInitiale, intervalle=null, fini=false, demarre=false;
 function lancer(){
-  if(!document.getElementById("nom").value.trim()||!document.getElementById("prenom").value.trim()||!document.getElementById("groupe").value.trim()){alert("Remplissez Nom, Prénom et Groupe.");return;}
-  document.getElementById("ecran1").className="hide";
+  if(demarre||fini)return;
+  var nom=document.getElementById("nom").value.trim();
+  var prenom=document.getElementById("prenom").value.trim();
+  var groupe=document.getElementById("groupe").value.trim();
+  if(!nom||!prenom||!groupe){alert("Remplissez Nom, Prénom et Groupe.");return;}
+  if(URL_SCRIPT==="COLLEZ_VOTRE_URL_ICI"||!URL_SCRIPT.startsWith("https://script.google.com/macros/s/")||!URL_SCRIPT.endsWith("/exec")){
+    alert("L'URL Google Apps Script n'est pas encore configurée. Ajoutez votre URL /exec dans le code avant de publier le test.");return;
+  }
+  demarre=true;
+  document.getElementById("startBtn").disabled=true;
+  document.getElementById("ecran1").classList.add("hide");
   document.getElementById("bar").style.display="flex";
-  document.getElementById("ecran2").className="";
-  var h="";
+  document.getElementById("ecran2").classList.remove("hide");
+  var html="";
   for(var i=0;i<Q.length;i++){
-    h+='<div class="q"><b>'+Q[i].q+'</b>';
-   function envoyer(){
-  if(fini)return;fini=true;clearInterval(iv);var sc=0;
-  for(var i=0;i<Q.length;i++){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value)===Q[i].a)sc++;}
-  document.getElementById("ecran2").className="hide";document.getElementById("bar").style.display="none";document.getElementById("ecran3").className="";
-  document.getElementById("note").innerText=sc+" / 20";
-  var params="?nom="+encodeURIComponent(document.getElementById("nom").value.trim())+"&prenom="+encodeURIComponent(document.getElementById("prenom").value.trim())+"&groupe="+encodeURIComponent(document.getElementById("groupe").value.trim())+"&score="+sc;
-  fetch(URL_SCRIPT+params,{mode:"no-cors"}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
+    html+='<div class="q"><b>'+Q[i][0]+'</b>';
+    for(var j=0;j<Q[i][1].length;j++){
+      html+='<label><input type="radio" name="r'+i+'" value="'+j+'" onchange="maj()"> '+Q[i][1][j]+'</label>';
+    }
+    html+='</div>';
+  }
+  document.getElementById("liste").innerHTML=html;
+  afficherTemps();
+  intervalle=setInterval(function(){
+    tempsRestant--;
+    afficherTemps();
+    if(tempsRestant<=0){clearInterval(intervalle);envoyer(true);}
+  },1000);
+}
+function afficherTemps(){
+  var m=Math.floor(tempsRestant/60),s=tempsRestant%60;
+  document.getElementById("chrono").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function maj(){
+  var c=0;
+  for(var i=0;i<Q.length;i++)if(document.querySelector('input[name="r'+i+'"]:checked'))c++;
+  document.getElementById("prog").textContent=c+"/"+Q.length;
+}
+function envoyer(automatique){
+  if(fini)return;
+  if(!automatique&&!confirm("Voulez-vous terminer le test et envoyer vos réponses ?"))return;
+  fini=true;
+  if(intervalle)clearInterval(intervalle);
+  document.getElementById("submitBtn").disabled=true;
+  var score=0, reponses=[];
+  for(var i=0;i<Q.length;i++){
+    var choix=document.querySelector('input[name="r'+i+'"]:checked');
+    var valeur=choix?parseInt(choix.value,10):null;
+    reponses.push(valeur);
+    if(valeur===Q[i][2])score++;
+  }
+  document.getElementById("ecran2").classList.add("hide");
+  document.getElementById("bar").style.display="none";
+  document.getElementById("ecran3").classList.remove("hide");
+  document.getElementById("note").textContent=score+" / "+Q.length;
+  document.getElementById("msg").textContent="Envoi des résultats en cours…";
+  var donnees={
+    nom:document.getElementById("nom").value.trim(),
+    prenom:document.getElementById("prenom").value.trim(),
+    groupe:document.getElementById("groupe").value.trim(),
+    score:score,
+    total:Q.length,
+    reponses:reponses,
+    envoiAutomatique:automatique,
+    date: new Date().toISOString()
+  };
+  // Le mode no-cors permet l'envoi vers Apps Script, mais ne permet pas au navigateur
+  // de lire la réponse du serveur : l'écran ne prétend donc pas confirmer l'écriture.
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(donnees)})
+    .then(function(){document.getElementById("msg").textContent="La demande d'envoi a été transmise. La confirmation de l'enregistrement dans le tableau Google Sheets doit être vérifiée par l'enseignant.";})
+    .catch(function(){document.getElementById("msg").textContent="Une erreur de transmission est possible. Prévenez l'enseignant et ne fermez pas cette page immédiatement.";});
 }
 </script>
 </body>
 </html>
-

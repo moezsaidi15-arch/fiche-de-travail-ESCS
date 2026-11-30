@@ -60,14 +60,7 @@ label{display:block;padding:6px 0;cursor:pointer}
     </div>
     <div id="ecran3" class="hide" style="text-align:center;padding:30px">
       <h2>Test terminé !</h2>
-      <div style="font-size:18px;color:#475569;margin-top:10px">Votre note finale est :</div>
-      <h1 id="note" style="color:#16a34a;font-size:48px;margin:15px 0">0 / 20</h1>
-      <p id="msg" style="font-weight:bold;color:#1e3a8a">Enregistrement en cours...</p>
-    </div>
-  </div>
-</div>
-
-<script>
+    <script>
 var URL_SCRIPT = "https://google.com";
 
 var Q = [
@@ -93,16 +86,12 @@ var Q = [
   {t:"20. Leçon globale de gestion économique du reportage ?",o:["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],r:1}
 ];
 
-var t = 1200;
-var iv = null;
-var fini = false;
+var t = 1200, iv, fini = false;
 
 function maj() {
   var c = 0;
   for (var i = 0; i < Q.length; i++) {
-    if (document.querySelector('input[name="r' + i + '"]:checked')) {
-      c++;
-    }
+    if (document.querySelector('input[name="r' + i + '"]:checked')) c++;
   }
   document.getElementById("prog").innerText = c + "/20";
 }
@@ -110,34 +99,77 @@ function maj() {
 function envoyer() {
   if (fini) return;
   fini = true;
-  if (iv) clearInterval(iv);
-  document.getElementById("btnFin").disabled = true;
-  document.getElementById("btnFin").innerText = "Envoi en cours...";
-
+  clearInterval(iv);
   var sc = 0;
   for (var i = 0; i < Q.length; i++) {
     var s = document.querySelector('input[name="r' + i + '"]:checked');
-    if (s && parseInt(s.value, 10) === Q[i].r) {
-      sc++;
-    }
+    if (s && parseInt(s.value, 10) === Q[i].r) sc++;
   }
-
-  var payload = JSON.stringify({
-    nom: document.getElementById("nom").value.trim(),
-    prenom: document.getElementById("prenom").value.trim(),
-    groupe: document.getElementById("groupe").value.trim(),
-    score: sc
-  });
-
   fetch(URL_SCRIPT, {
     method: "POST",
     mode: "no-cors",
     keepalive: true,
-    body: payload
+    body: JSON.stringify({
+      nom: document.getElementById("nom").value.trim(),
+      prenom: document.getElementById("prenom").value.trim(),
+      groupe: document.getElementById("groupe").value.trim(),
+      score: sc
+    })
   }).then(function() {
-    document.getElementById("msg").innerText = "Note enregistrée avec succès dans Google Sheets.";
-  }).catch(function() {
-    document.getElementById("msg").innerText = "Note enregistrée.";
+    var m = document.getElementById("msg");
+    if (m) m.innerText = "Note enregistrée avec succès dans Google Sheets.";
   });
-
   document.getElementById("note").innerText = sc + " / 20";
+  document.getElementById("ecran2").className = "hide";
+  document.getElementById("bar").style.display = "none";
+  document.getElementById("ecran3").className = "";
+  window.scrollTo(0, 0);
+}
+
+function lancer() {
+  if (!document.getElementById("nom").value.trim() || !document.getElementById("prenom").value.trim() || !document.getElementById("groupe").value.trim()) {
+    alert("Remplissez Nom, Prénom et Groupe.");
+    return;
+  }
+  document.getElementById("ecran1").className = "hide";
+  document.getElementById("bar").style.display = "flex";
+  document.getElementById("ecran2").className = "";
+  var liste = document.getElementById("liste");
+  liste.innerHTML = "";
+  for (var i = 0; i < Q.length; i++) {
+    var div = document.createElement("div");
+    div.className = "q";
+    var b = document.createElement("b");
+    b.textContent = Q[i].t;
+    div.appendChild(b);
+    for (var j = 0; j < Q[i].o.length; j++) {
+      var lbl = document.createElement("label");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "r" + i;
+      inp.value = j;
+      inp.onchange = maj;
+      lbl.appendChild(inp);
+      lbl.appendChild(document.createTextNode(" " + Q[i].o[j]));
+      div.appendChild(lbl);
+    }
+    liste.appendChild(div);
+  }
+  iv = setInterval(function() {
+    t--;
+    var m = Math.floor(t / 60), s = t % 60;
+    document.getElementById("chrono").innerText = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if (t <= 0) { clearInterval(iv); envoyer(); }
+  }, 1000);
+}
+
+var b1 = document.getElementById("btnStart") || document.querySelector("#ecran1 button");
+var b2 = document.getElementById("btnFin") || document.querySelector("#ecran2 button");
+if (b1) b1.onclick = lancer;
+if (b2) b2.onclick = envoyer;
+</script>
+</body>
+</html>
+
+
+  

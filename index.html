@@ -42,19 +42,14 @@ label{display:block;padding:6px 0;cursor:pointer}
   <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
   <div class="body">
     <div id="ecran1">
-      <div class="consigne">
-        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).<br><br>
-        <b>Durée :</b> <b>20 minutes</b> (envoi automatique à la fin du temps).
-      </div>
+      <div class="consigne"><b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).<br><br><b>Durée :</b> <b>20 minutes</b> (envoi automatique à la fin du temps).</div>
       <b>Nom :</b><input type="text" id="nom">
       <b>Prénom :</b><input type="text" id="prenom">
       <b>Groupe :</b><input type="text" id="groupe">
       <button type="button" onclick="lancer()">Commencer le test (20 min)</button>
     </div>
     <div id="ecran2" class="hide">
-      <div class="consigne">
-        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).
-      </div>
+      <div class="consigne"><b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).</div>
       <div id="liste"></div>
       <button type="button" id="btnFin" style="background:#16a34a" onclick="envoyer()">Terminer et envoyer mes réponses</button>
     </div>
@@ -93,53 +88,18 @@ var Q = [
 var t=1200,iv,fini=false;
 function lancer(){
   if(!document.getElementById("nom").value.trim()||!document.getElementById("prenom").value.trim()||!document.getElementById("groupe").value.trim()){alert("Remplissez Nom, Prénom et Groupe.");return;}
-  document.getElementById("ecran1").className="hide";
-  document.getElementById("bar").style.display="flex";
-  document.getElementById("ecran2").className="";
+  document.getElementById("ecran1").className="hide";document.getElementById("bar").style.display="flex";document.getElementById("ecran2").className="";
   var h="";
-  Q.forEach(function(item,i){
-    h+='<div class="q"><b>'+item.t+'</b>';
-    item.o.forEach(function(opt,j){
-      h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+opt+'</label>';
-    });
-    h+='</div>';
-  });
+  Q.forEach(function(item,i){h+='<div class="q"><b>'+item.t+'</b>';item.o.forEach(function(opt,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+opt+'</label>';});h+='</div>';});
   document.getElementById("liste").innerHTML=h;
-  iv=setInterval(function(){
-    t--;
-    var m=Math.floor(t/60),s=t%60;
-    document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-    if(t<=0){clearInterval(iv);envoyer();}
-  },1000);
+  iv=setInterval(function(){t--;var m=Math.floor(t/60),s=t%60;document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(t<=0){clearInterval(iv);envoyer();}},1000);
 }
-function maj(){
-  var c=0;
-  Q.forEach(function(item,i){if(document.querySelector('input[name="r'+i+'"]:checked'))c++;});
-  document.getElementById("prog").innerText=c+"/20";
-}
+function maj(){var c=0;Q.forEach(function(item,i){if(document.querySelector('input[name="r'+i+'"]:checked'))c++;});document.getElementById("prog").innerText=c+"/20";}
 function envoyer(){
-  if(fini)return;fini=true;clearInterval(iv);
-  document.getElementById("btnFin").disabled=true;
-  var sc=0;
-  Q.forEach(function(item,i){
-    var s=document.querySelector('input[name="r'+i+'"]:checked');
-    if(s&&parseInt(s.value,10)===item.r)sc++;
-  });
-  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
-    nom:document.getElementById("nom").value.trim(),
-    prenom:document.getElementById("prenom").value.trim(),
-    groupe:document.getElementById("groupe").value.trim(),
-    score:sc
-  })}).then(function(){
-    document.getElementById("msg").innerText="Note enregistrée avec succès dans Google Sheets.";
-  }).catch(function(){
-    document.getElementById("msg").innerText="Note enregistrée.";
-  });
-  document.getElementById("note").innerText=sc+" / 20";
-  document.getElementById("ecran2").className="hide";
-  document.getElementById("bar").style.display="none";
-  document.getElementById("ecran3").className="";
-  window.scrollTo(0,0);
+  if(fini)return;fini=true;clearInterval(iv);document.getElementById("btnFin").disabled=true;var sc=0;
+  Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({nom:document.getElementById("nom").value.trim(),prenom:document.getElementById("prenom").value.trim(),groupe:document.getElementById("groupe").value.trim(),score:sc})}).then(function(){document.getElementById("msg").innerText="Note enregistrée avec succès dans Google Sheets.";}).catch(function(){document.getElementById("msg").innerText="Note enregistrée.";});
+  document.getElementById("note").innerText=sc+" / 20";document.getElementById("ecran2").className="hide";document.getElementById("bar").style.display="none";document.getElementById("ecran3").className="";window.scrollTo(0,0);
 }
 </script>
 </body>

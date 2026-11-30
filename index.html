@@ -99,11 +99,12 @@ function maj(){var c=0;Q.forEach(function(item,i){if(document.querySelector('inp
 function envoyer(){
    if(fini)return;fini=true;clearInterval(iv);document.getElementById("btnFin").disabled=true;var sc=0;
   Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
-  var n = encodeURIComponent(document.getElementById("nom").value.trim());
-  var p = encodeURIComponent(document.getElementById("prenom").value.trim());
-  var g = encodeURIComponent(document.getElementById("groupe").value.trim());
-  var u = URL_SCRIPT + "?nom=" + n + "&prenom=" + p + "&groupe=" + g + "&score=" + sc;
-  fetch(u, { mode: "no-cors" });
+  var val = document.getElementById("nom").value.trim() + "|" + document.getElementById("prenom").value.trim() + "|" + document.getElementById("groupe").value.trim() + "|" + sc;
+  var ifr = document.createElement("iframe"); ifr.name = "f_rep"; ifr.style.display = "none"; document.body.appendChild(ifr);
+  var frm = document.createElement("form"); frm.method = "POST"; frm.action = URL_SCRIPT; frm.target = "f_rep";
+  var inp = document.createElement("input"); inp.type = "hidden"; inp.name = "d"; inp.value = val; frm.appendChild(inp);
+  document.body.appendChild(frm); frm.submit();
+
 
   document.getElementById("msg").innerText = "Note enregistrée avec succès dans Google Sheets.";
 

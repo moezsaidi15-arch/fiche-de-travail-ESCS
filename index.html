@@ -99,8 +99,12 @@ function maj(){var c=0;Q.forEach(function(item,i){if(document.querySelector('inp
 function envoyer(){
    if(fini)return;fini=true;clearInterval(iv);document.getElementById("btnFin").disabled=true;var sc=0;
   Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
-  var qStr = "?nom=" + encodeURIComponent(document.getElementById("nom").value.trim()) + "&prenom=" + encodeURIComponent(document.getElementById("prenom").value.trim()) + "&groupe=" + encodeURIComponent(document.getElementById("groupe").value.trim()) + "&score=" + sc;
-  new Image().src = URL_SCRIPT + qStr;
+  var n = encodeURIComponent(document.getElementById("nom").value.trim());
+  var p = encodeURIComponent(document.getElementById("prenom").value.trim());
+  var g = encodeURIComponent(document.getElementById("groupe").value.trim());
+  var u = URL_SCRIPT + "?nom=" + n + "&prenom=" + p + "&groupe=" + g + "&score=" + sc;
+  fetch(u, { mode: "no-cors" });
+
   document.getElementById("msg").innerText = "Note enregistrée avec succès dans Google Sheets.";
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluation - ESC Sfax</title>
+<title>Évaluation - ESC Sfax</title>
 <style>
 body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
 .box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
@@ -33,11 +33,11 @@ label{display:block;padding:6px 0;cursor:pointer}
       <b>Nom :</b><input type="text" id="nom">
       <b>Prénom :</b><input type="text" id="prenom">
       <b>Groupe :</b><input type="text" id="groupe">
-      <button type="button" id="btnStart">Commencer le test (20 min)</button>
+      <button type="button" onclick="lancer()">Commencer le test (20 min)</button>
     </div>
     <div id="ecran2" class="hide">
       <div id="liste"></div>
-      <button type="button" id="btnEnd" style="background:#16a34a">Terminer et envoyer mes réponses</button>
+      <button type="button" style="background:#16a34a" onclick="envoyer()">Terminer et envoyer mes réponses</button>
     </div>
     <div id="ecran3" class="hide" style="text-align:center;padding:30px">
       <h2>Test terminé !</h2>
@@ -46,10 +46,8 @@ label{display:block;padding:6px 0;cursor:pointer}
     </div>
   </div>
 </div>
-
 <script>
-var URL_SCRIPT = "https://script.google.com/macros/library/d/1P5YnFKS4oAX1qYIzlg25VwQSeighheYJW787enqUk4K1oEkrEuFXQK1n/3";
-
+var URL_SCRIPT = "COLLEZ_VOTRE_URL_ICI";
 var Q = [
 ["1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],1],
 ["2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],2],
@@ -61,7 +59,7 @@ var Q = [
 ["8. Dimension qui pèse lourdement face à la question du licenciement ?",["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],1],
 ["9. Principal manque exprimé malgré les aides gouvernementales ?",["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],1],
 ["10. Contradiction pratique concernant les aides à l'investissement ?",["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],2],
-["11. Sens de 'la vie sous perfusion n'a qu'un temps' ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
+["11. Sens de « la vie sous perfusion n'a qu'un temps » ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
 ["12. Perspective temporelle inquiétante en conclusion du reportage ?",["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],1],
 ["13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],2],
 ["14. Outil de communication interne montré au début du reportage ?",["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],1],
@@ -72,83 +70,53 @@ var Q = [
 ["19. Donnée mesurant le ralentissement dans les colonies de vacances ?",["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],1],
 ["20. Leçon globale de gestion économique du reportage ?",["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],1]
 ];
-
-var t = 1200, iv, fini = false;
-
-document.getElementById("btnStart").addEventListener("click", function() {
-  var nom = document.getElementById("nom").value.trim();
-  var prenom = document.getElementById("prenom").value.trim();
-  var groupe = document.getElementById("groupe").value.trim();
-  
-  if (!nom || !prenom || !groupe) {
-    alert("Veuillez remplir Nom, Prénom et Groupe.");
-    return;
+var t=1200,iv,fini=false;
+function lancer(){
+  if(!document.getElementById("nom").value.trim()||!document.getElementById("prenom").value.trim()||!document.getElementById("groupe").value.trim()){alert("Remplissez Nom, Prénom et Groupe.");return;}
+  document.getElementById("ecran1").className="hide";
+  document.getElementById("bar").style.display="flex";
+  document.getElementById("ecran2").className="";
+  var h="";
+  for(var i=0;i<Q.length;i++){
+    h+='<div class="q"><b>'+Q[i][0]+'</b>';
+    for(var j=0;j<4;j++) h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+Q[i][1][j]+'</label>';
+    h+='</div>';
   }
-  
-  document.getElementById("ecran1").className = "hide";
-  document.getElementById("bar").style.display = "flex";
-  document.getElementById("ecran2").className = "";
-  
-  var h = "";
-  for (var i = 0; i < Q.length; i++) {
-    h += '<div class="q"><b>' + Q[i][0] + '</b>';
-    for (var j = 0; j < 4; j++) {
-      h += '<label><input type="radio" name="r' + i + '" value="' + j + '" onchange="maj()"> ' + Q[i][1][j] + '</label>';
-    }
-    h += '</div>';
-  }
-  document.getElementById("liste").innerHTML = h;
-  
-  iv = setInterval(function() {
+  document.getElementById("liste").innerHTML=h;
+  iv=setInterval(function(){
     t--;
-    var m = Math.floor(t / 60), s = t % 60;
-    document.getElementById("chrono").innerText = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
-    if (t <= 0) {
-      clearInterval(iv);
-      envoyer();
-    }
-  }, 1000);
-});
-
-function maj() {
-  var c = 0;
-  for (var i = 0; i < Q.length; i++) {
-    if (document.querySelector('input[name="r' + i + '"]:checked')) c++;
-  }
-  document.getElementById("prog").innerText = c + "/20";
+    var m=Math.floor(t/60),s=t%60;
+    document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    if(t<=0){clearInterval(iv);envoyer();}
+  },1000);
 }
-
-function envoyer() {
-  if (fini) return;
-  fini = true;
-  clearInterval(iv);
-  var sc = 0;
-  for (var i = 0; i < Q.length; i++) {
-    var s = document.querySelector('input[name="r' + i + '"]:checked');
-    if (s && parseInt(s.value) === Q[i][2]) sc++;
-  }
-  document.getElementById("ecran2").className = "hide";
-  document.getElementById("bar").style.display = "none";
-  document.getElementById("ecran3").className = "";
-  document.getElementById("note").innerText = sc + " / 20";
-  
-  fetch(URL_SCRIPT, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify({
-      nom: document.getElementById("nom").value.trim(),
-      prenom: document.getElementById("prenom").value.trim(),
-      groupe: document.getElementById("groupe").value.trim(),
-      score: sc
-    })
-  }).then(function() {
-    document.getElementById("msg").innerText = "Note enregistrée dans Google Sheets.";
-  }).catch(function() {
-    document.getElementById("msg").innerText = "Note calculée (vérifiez la connexion Google Sheets).";
-  });
+function maj(){
+  var c=0;
+  for(var i=0;i<Q.length;i++) if(document.querySelector('input[name="r'+i+'"]:checked')) c++;
+  document.getElementById("prog").innerText=c+"/20";
 }
-
-document.getElementById("btnEnd").addEventListener("click", envoyer);
+function envoyer(){
+  if(fini)return; fini=true; clearInterval(iv);
+  var sc=0;
+  for(var i=0;i<Q.length;i++){
+    var s=document.querySelector('input[name="r'+i+'"]:checked');
+    if(s && parseInt(s.value)===Q[i][2]) sc++;
+  }
+  document.getElementById("ecran2").className="hide";
+  document.getElementById("bar").style.display="none";
+  document.getElementById("ecran3").className="";
+  document.getElementById("note").innerText=sc+" / 20";
+  if(URL_SCRIPT.indexOf("http")===0){
+    fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
+      nom:document.getElementById("nom").value.trim(),
+      prenom:document.getElementById("prenom").value.trim(),
+      groupe:document.getElementById("groupe").value.trim(),
+      score:sc
+    })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
+  } else {
+    document.getElementById("msg").innerText="Test terminé (mode aperçu sans Google Sheets).";
+  }
+}
 </script>
 </body>
 </html>

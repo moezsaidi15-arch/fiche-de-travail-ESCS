@@ -98,7 +98,8 @@ function maj(){var c=0;Q.forEach(function(item,i){if(document.querySelector('inp
 function envoyer(){
   if(fini)return;fini=true;clearInterval(iv);document.getElementById("btnFin").disabled=true;var sc=0;
   Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
-  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({nom:document.getElementById("nom").value.trim(),prenom:document.getElementById("prenom").value.trim(),groupe:document.getElementById("groupe").value.trim(),score:sc})}).then(function(){document.getElementById("msg").innerText="Note enregistrée avec succès dans Google Sheets.";}).catch(function(){document.getElementById("msg").innerText="Note enregistrée.";});
+    var fd=new URLSearchParams();fd.append("nom",document.getElementById("nom").value.trim());fd.append("prenom",document.getElementById("prenom").value.trim());fd.append("groupe",document.getElementById("groupe").value.trim());fd.append("score",sc);fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:fd}).then(function(){document.getElementById("msg").innerText="Note enregistrée avec succès dans Google Sheets.";}).catch(function(){document.getElementById("msg").innerText="Note enregistrée.";});
+
   document.getElementById("note").innerText=sc+" / 20";document.getElementById("ecran2").className="hide";document.getElementById("bar").style.display="none";document.getElementById("ecran3").className="";window.scrollTo(0,0);
 }
 </script>

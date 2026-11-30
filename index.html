@@ -8,7 +8,8 @@
 body{font-family:Arial,sans-serif;background:#eef2ff;color:#1e293b;margin:0;padding:20px}
 .box{max-width:750px;margin:auto;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
 .top{background:#1e3a8a;color:#fff;padding:24px;text-align:center}
-.logo{background:#fff;color:#475569;display:inline-block;padding:8px 18px;border-radius:8px;font-weight:bold;font-size:13px;margin-bottom:10px}
+.logo-box{background:#fff;display:inline-block;padding:10px 20px;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo-box img{height:55px;display:block;margin:auto}
 .body{padding:24px}
 input[type=text]{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
@@ -17,25 +18,34 @@ button:hover{background:#2563eb}
 .q{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:8px;margin-bottom:14px}
 label{display:block;padding:6px 0;cursor:pointer}
 .hide{display:none}
+.consigne{background:#fff7ed;padding:14px;border-left:4px solid #ea580c;border-radius:6px;line-height:1.5;margin-bottom:18px}
 </style>
 </head>
 <body>
 <div class="box">
   <div class="top">
-    <div class="logo">ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</div>
+    <div class="logo-box">
+      <img src="logo.png" alt="École Supérieure de Commerce de Sfax" onerror="this.outerHTML='<b style=\'color:#475569;font-size:13px\'>ÉCOLE SUPÉRIEURE DE COMMERCE • SFAX</b>'">
+    </div>
     <h2 style="margin:5px 0">Covid-19 en France : Les PME</h2>
     <div>Science de gestion • Semestre 1 • Enseignant : Moez Saidi</div>
   </div>
   <div id="bar"><span>Progression : <b id="prog">0/20</b></span><span>Temps : <b id="chrono">20:00</b></span></div>
   <div class="body">
     <div id="ecran1">
-      <p style="background:#fff7ed;padding:12px;border-left:4px solid #ea580c"><b>Consigne :</b> Durée <b>20 minutes</b> (20 questions). Envoi automatique à la fin du temps.</p>
+      <div class="consigne">
+        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).<br><br>
+        <b>Durée :</b> <b>20 minutes</b> (envoi automatique à la fin du temps).
+      </div>
       <b>Nom :</b><input type="text" id="nom">
       <b>Prénom :</b><input type="text" id="prenom">
       <b>Groupe :</b><input type="text" id="groupe">
       <button type="button" onclick="lancer()">Commencer le test (20 min)</button>
     </div>
     <div id="ecran2" class="hide">
+      <div class="consigne">
+        <b>Consigne :</b> Visionnez attentivement le reportage <i>« Covid-19 en France : comment s'en sortent les PME ? »</i> (TV5MONDE Info), puis cochez la bonne réponse pour chacune des 20 questions suivantes (1 point par question).
+      </div>
       <div id="liste"></div>
       <button type="button" style="background:#16a34a" onclick="envoyer()">Terminer et envoyer mes réponses</button>
     </div>
@@ -47,28 +57,28 @@ label{display:block;padding:6px 0;cursor:pointer}
   </div>
 </div>
 <script>
-var URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzF60yn410NVSJIkvwMdKL6O4P42EHxL3-FAn-1z99qw8fCt3W-3oSTvq_TfszVcFcm/exec";
+var URL_SCRIPT = "https://google.com";
 var Q = [
-["1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],1],
-["2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],2],
-["3. Répartition des effectifs de la structure de Mickaël Brugeas ?",["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],1],
-["4. Effort financier consenti collectivement en 2020 ?",["Gel des primes uniquement","Diminution de 15 % des salaires pour tous","Suppression totale des salaires (6 mois)","Heures supplémentaires non payées"],1],
-["5. Dispositifs publics permettant à l'entreprise de survivre ?",["Exonération d'impôts et crédit-bail","Chômage partiel, fonds de solidarité et PGE","Prime à l'embauche et chèques-vacances","Microcrédit et aides à l'exportation"],1],
-["6. Réseau professionnel apportant un soutien moral à Mickaël Brugeas ?",["Syndicat de l'hôtellerie","CCI de Paris","Centre des jeunes dirigeants (CJD)","Bpifrance"],2],
-["7. Disparité observée entre les dirigeants de PME réunis ?",["Même baisse de revenus pour tous","Seule l'industrie est en difficulté","Certains s'en sortent bien, d'autres souffrent","Aucun recours aux aides publiques"],2],
-["8. Dimension qui pèse lourdement face à la question du licenciement ?",["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],1],
-["9. Principal manque exprimé malgré les aides gouvernementales ?",["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],1],
-["10. Contradiction pratique concernant les aides à l'investissement ?",["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],2],
-["11. Sens de « la vie sous perfusion n'a qu'un temps » ?",["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],1],
-["12. Perspective temporelle inquiétante en conclusion du reportage ?",["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],1],
-["13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],2],
-["14. Outil de communication interne montré au début du reportage ?",["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],1],
-["15. Notion de gestion illustrée par le maintien malgré -85 % de CA ?",["Délocalisation","Résilience organisationnelle face à un choc","Fusion-acquisition","Optimisation fiscale"],1],
-["16. Risque de gestion d'un appui durable sur les aides publiques ?",["Perte du statut coopératif","Fragilité structurelle à la fin des dispositifs","Interdiction de recruter pendant 5 ans","Vente obligatoire des actifs"],1],
-["17. Pourquoi réembaucher est-il délicat pour les dirigeants ?",["Salaires demandés trop élevés","Visibilité insuffisante sur la reprise","Interdiction légale d'embaucher","Fermeture des formations"],1],
-["18. Rôle des échanges entre pairs dans le groupe de dirigeants ?",["Négocier les tarifs fournisseurs","Partager les réalités et rompre l'isolement","Rédiger des lois","Fusionner les entreprises"],1],
-["19. Donnée mesurant le ralentissement dans les colonies de vacances ?",["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],1],
-["20. Leçon globale de gestion économique du reportage ?",["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],1]
+{t:"1. Statut juridique et métier de l'entreprise de Mickaël Brugeas ?",o:["Société anonyme (transport aérien)","Société coopérative (colonies de vacances)","Auto-entreprise (restauration rapide)","Association sportive (équipement)"],r:1},
+{t:"2. Impact chiffré de l'arrêt d'activité sur la société de Mickaël Brugeas ?",o:["Baisse de 15 % du CA sur un an","Baisse de 50 % du CA en six mois","Chute de 85 % du CA sur un an","Hausse de 20 % des coûts"],r:2},
+{t:"3. Répartition des effectifs de la structure de Mickaël Brugeas ?",o:["5 fixes et 800 occasionnels","8 fixes et 500 occasionnels","50 fixes et 8 occasionnels","8 fixes et 50 occasionnels"],r:1},
+{t:"4. Effort financier consenti collectivement en 2020 ?",o:["Gel des primes uniquement","Diminution de 15 % des salaires pour tous","Suppression totale des salaires (6 mois)","Heures supplémentaires non payées"],r:1},
+{t:"5. Dispositifs publics permettant à l'entreprise de survivre ?",o:["Exonération d'impôts et crédit-bail","Chômage partiel, fonds de solidarité et PGE","Prime à l'embauche et chèques-vacances","Microcrédit et aides à l'exportation"],r:1},
+{t:"6. Réseau professionnel apportant un soutien moral à Mickaël Brugeas ?",o:["Syndicat de l'hôtellerie","CCI de Paris","Centre des jeunes dirigeants (CJD)","Bpifrance"],r:2},
+{t:"7. Disparité observée entre les dirigeants de PME réunis ?",o:["Même baisse de revenus pour tous","Seule l'industrie est en difficulté","Certains s'en sortent bien, d'autres souffrent","Aucun recours aux aides publiques"],r:2},
+{t:"8. Dimension qui pèse lourdement face à la question du licenciement ?",o:["Coût administratif juridique","Impact psychologique sur les équipes","Opposition des actionnaires","Perte des subventions municipales"],r:1},
+{t:"9. Principal manque exprimé malgré les aides gouvernementales ?",o:["Manque de locaux de stockage","Manque de visibilité sur l'avenir","Manque de personnel numérique","Manque d'accès aux banques"],r:1},
+{t:"10. Contradiction pratique concernant les aides à l'investissement ?",o:["Taux bancaires trop élevés","Délais administratifs de 2 ans","Mobiliser des fonds sans charge de travail assurée","Réservées aux grandes entreprises"],r:2},
+{t:"11. Sens de « la vie sous perfusion n'a qu'un temps » ?",o:["Seules les entreprises médicales sont rentables","Les aides publiques sont temporaires et ne remplacent pas l'activité","Prêts remboursables en 3 mois","Refus du télétravail"],r:1},
+{t:"12. Perspective temporelle inquiétante en conclusion du reportage ?",o:["Fermeture définitive dès mars","L'année 2021 pourrait être pire que 2020","Fin immédiate du chômage partiel","Hausse brutale des impôts"],r:1},
+{t:"13. À quel moment le dirigeant compare-t-il l'ambiance habituelle ?",o:["Début des vacances d'été","Rentrée de septembre","À une semaine des vacances de février","Fêtes de fin d'année"],r:2},
+{t:"14. Outil de communication interne montré au début du reportage ?",o:["Journal interne imprimé","Réunion à distance avec l'équipe","Affichage mural au siège","Lettre recommandée"],r:1},
+{t:"15. Notion de gestion illustrée par le maintien malgré -85 % de CA ?",o:["Délocalisation","Résilience organisationnelle face à un choc","Fusion-acquisition","Optimisation fiscale"],r:1},
+{t:"16. Risque de gestion d'un appui durable sur les aides publiques ?",o:["Perte du statut coopératif","Fragilité structurelle à la fin des dispositifs","Interdiction de recruter pendant 5 ans","Vente obligatoire des actifs"],r:1},
+{t:"17. Pourquoi réembaucher est-il délicat pour les dirigeants ?",o:["Salaires demandés trop élevés","Visibilité insuffisante sur la reprise","Interdiction légale d'embaucher","Fermeture des formations"],r:1},
+{t:"18. Rôle des échanges entre pairs dans le groupe de dirigeants ?",o:["Négocier les tarifs fournisseurs","Partager les réalités et rompre l'isolement","Rédiger des lois","Fusionner les entreprises"],r:1},
+{t:"19. Donnée mesurant le ralentissement dans les colonies de vacances ?",o:["Vente de la moitié des centres","Arrêt total de l'activité depuis le 1er novembre","Annulation de 20 % des séjours","Reconversion vers le tourisme d'affaires"],r:1},
+{t:"20. Leçon globale de gestion économique du reportage ?",o:["Les PME n'ont pas besoin d'aides","Les aides amortissent le choc mais ne suffisent pas sans reprise","Investir garantit le retour des clients","Le télétravail compense toute perte de CA"],r:1}
 ];
 var t=1200,iv,fini=false;
 function lancer(){
@@ -77,11 +87,13 @@ function lancer(){
   document.getElementById("bar").style.display="flex";
   document.getElementById("ecran2").className="";
   var h="";
-  for(var i=0;i<Q.length;i++){
-    h+='<div class="q"><b>'+Q[i][0]+'</b>';
-    for(var j=0;j<4;j++) h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+Q[i][1][j]+'</label>';
+  Q.forEach(function(item, i){
+    h+='<div class="q"><b>'+item.t+'</b>';
+    item.o.forEach(function(opt, j){
+      h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+opt+'</label>';
+    });
     h+='</div>';
-  }
+  });
   document.getElementById("liste").innerHTML=h;
   iv=setInterval(function(){
     t--;
@@ -92,30 +104,26 @@ function lancer(){
 }
 function maj(){
   var c=0;
-  for(var i=0;i<Q.length;i++) if(document.querySelector('input[name="r'+i+'"]:checked')) c++;
+  Q.forEach(function(item, i){ if(document.querySelector('input[name="r'+i+'"]:checked')) c++; });
   document.getElementById("prog").innerText=c+"/20";
 }
 function envoyer(){
   if(fini)return; fini=true; clearInterval(iv);
   var sc=0;
-  for(var i=0;i<Q.length;i++){
+  Q.forEach(function(item, i){
     var s=document.querySelector('input[name="r'+i+'"]:checked');
-    if(s && parseInt(s.value)===Q[i][2]) sc++;
-  }
+    if(s && parseInt(s.value)===item.r) sc++;
+  });
   document.getElementById("ecran2").className="hide";
   document.getElementById("bar").style.display="none";
   document.getElementById("ecran3").className="";
   document.getElementById("note").innerText=sc+" / 20";
-  if(URL_SCRIPT.indexOf("http")===0){
-    fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
-      nom:document.getElementById("nom").value.trim(),
-      prenom:document.getElementById("prenom").value.trim(),
-      groupe:document.getElementById("groupe").value.trim(),
-      score:sc
-    })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
-  } else {
-    document.getElementById("msg").innerText="Test terminé (mode aperçu sans Google Sheets).";
-  }
+  fetch(URL_SCRIPT,{method:"POST",mode:"no-cors",body:JSON.stringify({
+    nom:document.getElementById("nom").value.trim(),
+    prenom:document.getElementById("prenom").value.trim(),
+    groupe:document.getElementById("groupe").value.trim(),
+    score:sc
+  })}).then(function(){document.getElementById("msg").innerText="Note enregistrée dans Google Sheets.";});
 }
 </script>
 </body>

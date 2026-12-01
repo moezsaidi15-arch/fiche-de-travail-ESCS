@@ -90,21 +90,36 @@ var t=1200,iv,fini=false;
 function lancer(){
   if(!document.getElementById("nom").value.trim()||!document.getElementById("prenom").value.trim()||!document.getElementById("groupe").value.trim()){alert("Remplissez Nom, Prénom et Groupe.");return;}
   document.getElementById("ecran1").className="hide";document.getElementById("bar").style.display="flex";document.getElementById("ecran2").className="";
-  var h="";
-  Q.forEach(function(item,i){h+='<div class="q"><b>'+item.t+'</b>';item.o.forEach(function(opt,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'" onclick="maj()"> '+opt+'</label>';});h+='</div>';});
-  document.getElementById("liste").innerHTML=h;
-  iv=setInterval(function(){t--;var m=Math.floor(t/60),s=t%60;document.getElementById("chrono").innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(t<=0){clearInterval(iv);envoyer();}},1000);
-}
-function maj(){var c=0;Q.forEach(function(item,i){if(document.querySelector('input[name="r'+i+'"]:checked'))c++;});document.getElementById("prog").innerText=c+"/20";}
-function envoyer(){
-   if(fini)return;fini=true;clearInterval(iv);document.getElementById("btnFin").disabled=true;var sc=0;
-  Q.forEach(function(item,i){var s=document.querySelector('input[name="r'+i+'"]:checked');if(s&&parseInt(s.value,10)===item.r)sc++;});
-  var val = document.getElementById("nom").value.trim() + "|" + document.getElementById("prenom").value.trim() + "|" + document.getElementById("groupe").value.trim() + "|" + sc;
-  var ifr = document.createElement("iframe"); ifr.name = "f_rep"; ifr.style.display = "none"; document.body.appendChild(ifr);
-  var frm = document.createElement("form"); frm.method = "GET"; frm.action = URL_SCRIPT; frm.target = "f_rep";
-  var inp = document.createElement("input"); inp.type = "hidden"; inp.name = "d"; inp.value = val; frm.appendChild(inp);
-  document.body.appendChild(frm); frm.submit();
+  function envoyer(){
+  if(fini)return;
+  fini=true;
+  clearInterval(iv);
+  document.getElementById("btnFin").disabled=true;
+  var sc=0;
+  Q.forEach(function(item,i){
+    var s=document.querySelector('input[name="r'+i+'"]:checked');
+    if(s&&parseInt(s.value,10)===item.r)sc++;
+  });
+  var val = document.getElementById("nom").value.trim() + "|" + 
+            document.getElementById("prenom").value.trim() + "|" + 
+            document.getElementById("groupe").value.trim() + "|" + sc;
 
+  document.getElementById("note").innerText=sc+" / 20";
+  document.getElementById("ecran2").className="hide";
+  document.getElementById("bar").style.display="none";
+  document.getElementById("ecran3").className="";
+  window.scrollTo(0,0);
+
+  fetch(URL_SCRIPT + "?d=" + encodeURIComponent(val), { mode: "no-cors" })
+    .then(function() {
+      document.getElementById("msg").innerText = "Note enregistrée avec succès dans Google Sheets.";
+      document.getElementById("msg").style.color = "#16a34a";
+    })
+    .catch(function() {
+      document.getElementById("msg").innerText = "Erreur de connexion : faites une capture d'écran de votre note.";
+      document.getElementById("msg").style.color = "#dc2626";
+    });
+}
 
   document.getElementById("msg").innerText = "Note enregistrée avec succès dans Google Sheets.";
 
